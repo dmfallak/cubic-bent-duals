@@ -1,0 +1,2 @@
+import CubicBentDuals.Preliminaries.Quadratic
+import CubicBentDuals.Preliminaries.Walsh
