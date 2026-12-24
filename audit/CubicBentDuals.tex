@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{mathpazo}
+\usepackage[scale=.91]{tgheros}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\usepackage[left=24mm,right=24mm,top=26mm,bottom=25mm,
+  headheight=15pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage[hidelinks,pdftitle={Cubic bent functions with cubic duals},
+  pdfsubject={The completed Maiorana-McFarland class and isolation at unit Walsh correlation}]{hyperref}
+\definecolor{ink}{HTML}{172F40}
+\definecolor{sea}{HTML}{006761}
+\definecolor{muted}{HTML}{455E6A}
+\definecolor{line}{HTML}{A2BFC1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea} BOOLEAN FUNCTIONS}
+\fancyhead[R]{\sffamily\small\color{muted}Cubic bent functions with cubic duals}
+\fancyfoot[L]{\sffamily\small\color{muted}CubicBentDuals \enspace / \enspace \texttt{4ac6cedfa8b2}}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage\enspace / \enspace 4}
+\renewcommand{\headrule}{\color{line}\hrule height .55pt}
+\renewcommand{\footrule}{\color{line}\hrule height .45pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{23}{27}\selectfont\bfseries #1\par}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\MM}{\mathcal M^\#}
+\newcommand{\dual}[1]{\widetilde{#1}}
+\newcommand{\cmd}[1]{{\small\texttt{#1}}}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\parttitle}[2]{\pdfbookmark[1]{#2}{part#1}\titleline{#2}\smallskip}
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pdfbookmark[1]{Statements}{part1}
+\titleline{Cubic bent functions with cubic duals}
+{\large\itshape The completed Maiorana--McFarland class and unit isolation\par}
+
+\topic{Statements}
+Let $V_n=\F^n$ and $N=2^n$. We write $+$ for addition in $\F$ and use the
+standard dot product. For Boolean functions $f,g$ on $V_n$, put
+\[
+ W_f(y)=\sum_{x\in V_n}(-1)^{f(x)+x\cdot y},
+ \qquad
+ \Phi(f,g)=\frac{1}{N\sqrt N}\sum_{y\in V_n} W_f(y)(-1)^{g(y)}.
+\]
+A function is \emph{cubic} if its algebraic degree is at most three.
+Equivalently, all its fourth differences vanish, where
+$D_a f(x)=f(x+a)+f(x)$. We use \emph{quadratic} in the same inclusive sense.
+A vectorial map has degree at most $d$ if each coordinate does.
+
+In dimension $n=2m$, a function $f$ is \emph{bent} if $|W_f(y)|=2^m$ at every
+$y$. Its dual $\dual f$ is determined by
+\[
+                 W_f(y)=2^m(-1)^{\dual f(y)} \qquad (y\in V_{2m}).
+\]
+
+\topic{Classification}
+Assume that $f$ is bent on $V_{2m}$ and that both $f$ and $\dual f$ are cubic.
+
+\tagline{Theorem A}We have $f\in\MM$, the completed Maiorana--McFarland class.
+For some linear isomorphism $L:V_m\times V_m\to V_{2m}$, permutation $\pi$ of $V_m$
+and Boolean $h$ on $V_m$,
+\[
+                   f(L(x,z))=x\cdot\pi(z)+h(z).
+\]
+This form absorbs input translations and affine output terms. Translating by
+$(u,v)$ and adding $a\cdot x+b\cdot z+c$ replaces $\pi(z)$ by $\pi(z+v)+a$,
+still a permutation. The remaining terms depend only on $z$.
+
+\tagline{Theorem A$'$ \enspace Dillon form}There is an $m$-dimensional subspace $U$ such
+that $f$ is affine on every coset of $U$. Equivalently,
+$D_vD_u f(x)=0$ for all $u,v\in U$ and all $x\in V_{2m}$.
+
+\tagline{Theorem A$_2$}If $D_a f$ is nonaffine for every $a\ne0$, then
+$6\mid 2m$. This extra hypothesis concerns $f$ alone and excludes constant
+derivatives as well.
+
+\topic{Isolation at unit correlation}
+\tagline{Theorem B}For any cubic $f,g$ on $V_n$, in every dimension $n\ge0$,
+\[
+        1-|\Phi(f,g)|^2\le 2^{-30}
+        \qquad\Longrightarrow\qquad |\Phi(f,g)|=1 .
+\]
+In this case $n=2m$ and $f,g\in\MM$. There is a single $b\in\F$ such that
+$\dual f=g+b$ and $\dual g=f+b$. The hypothesis allows either sign of
+$\Phi$ and includes the endpoint.
+
+\topic{Parities on the support}
+For $\ell_c(x)=c\cdot x$ let $p(c)=\Phi(f+\ell_c,g)^2$ and
+$C(u)=\sum_c(-1)^{u\cdot c}p(c)$. Parseval gives $\sum_c p(c)=1$.
+For cubic $f,g$, each signed check $C(u)$ is itself a correlation of two
+cubics on $V_{2n}$. Thus $C(u)=\pm1$ or $1-C(u)^2>2^{-30}$.
+
+If $u\cdot c=b$ holds on mass at least $1-2^{-32}$, its violation mass $q$
+satisfies $(-1)^bC(u)=1-2q$. Hence $1-C(u)^2=4q(1-q)\le2^{-30}$,
+so $q=0$ as $q<1/2$. The parity holds on the entire support. Applying this
+to each defining equation shows that any affine flat of mass at least
+$1-2^{-32}$ contains the entire support.
+
+\newpage
+\parttitle{2}{Proof Overview}
+The common step in A and B produces coordinates in which the first function
+is affine in half its variables. Exact duality gives $\Phi(f,\dual f)=1$, so
+the same argument applies to both theorems.
+
+\topic{A common subspace from the derivative ranks}
+For cubic $f$, the third difference $T_f(a,b,c)=D_aD_bD_c f(0)$ is trilinear.
+The alternating form $T_f(a,\cdot,\cdot)$ is the polar form of $D_a f$.
+Its rank is even. It vanishes precisely when $D_a f$ is affine. Such
+directions comprise the radical of $T_f$.
+
+The induction treats pairs $(f_i,g_i)$ of restrictions indexed by $i\in V_k$,
+with common third differences on each side. Assume $1-r^2\le2^{-30}$ for $r=\Phi(f,g)$ and
+write $r_i$ for the current correlations. With $\tau=1-2^{-12}$ and uniform
+averages, the invariant is
+\[
+                  \avg_i\max\{\tau,|r_i|\}\ \ge\ |r|.
+\]
+Thus some label has $|r_i|\ge |r|$, and at most a fraction $2^{-18}$ have
+$|r_i|<\tau$, since $1-|r|\le 2^{-30}$. Call the others active.
+
+The main structural lemma gives common paired coordinates for all active
+labels in positive dimension. A nonzero radical gives a split using the
+slopes of affine derivatives. When both radicals vanish, the rank estimate
+rules out rank at least four in every nonzero direction on both sides. A rank-two polar form
+then determines two three-dimensional spaces of directions. Matching Walsh coefficients of derivatives gives a common $p>0$
+and permutations $\pi_i$ of $V_p$ with
+\[
+ \begin{aligned}
+ f_i(x,z,w)&=x\cdot\pi_i(z)+f_{i,z}(w),\\
+ g_i(\pi_i(z),t,v)&=z\cdot t+g_{i,z}(v).
+ \end{aligned}
+\]
+Here $p=3$ when both radicals vanish. Orthogonality gives
+$r_i=\avg_z r_{i,z}$ on active labels. The triangle inequality preserves
+the displayed average bound, since every other label contributes at least
+$\tau$ after taking the maximum.
+
+Each restriction removes $2p$ variables. On returning from the induction,
+the required second differences are affine in $i$ and vanish on the active
+labels. A nonzero affine function has relative weight at least one half,
+so they vanish everywhere. Joining the coordinates gives $n=2m$ and
+$F(x,z)=x\cdot P(z)+h(z)$ for $f$ in these coordinates.
+
+\topic{From the common subspace to the theorems}
+Write $G$ for $g$ in the dual coordinates. Summing over
+$x$ gives
+\[
+        r=\avg_{z,t}(-1)^{h(z)+z\cdot t+G(P(z),t)}.
+\]
+Each coordinate of $P$ is a first difference of $F$ restricted to $x=0$,
+so the exponent has degree at most six. If nonconstant, each value occurs
+on at least $2^{-6}$ of the inputs, giving $|r|\le31/32$. Thus $|r|=1$ under B's hypothesis. Equality in the Walsh bound
+gives $W_f(y)=r\,2^m(-1)^{g(y)}$ by Parseval and Cauchy--Schwarz.
+Walsh inversion gives the reverse identity with the same sign.
+
+For A, a missing value $u$ of $P$ would give $W_F(u,0)=0$, contradicting
+bentness. Thus $P$ is a permutation, and $U=L(V_m\times\{0\})$ gives A$'$. In B the common sign
+amounts to adding a constant, so A applies to both functions.
+
+For A$_2$, the identity
+$W_{D_b\dual f}(a)=(-1)^{a\cdot b}W_{D_a f}(b)$ transfers the absence of
+affine derivatives to $\dual f$. Indeed, a Walsh coefficient of magnitude $N$ characterizes an affine
+function, and bent functions have balanced derivatives in all nonzero directions.
+The three-dimensional split preserves
+trivial radicals on restriction. Each step removes six variables, down to zero.
+
+\newpage
+\parttitle{3}{Consequences \& Open Questions}
+\tagline{1}\textbf{Obstruction outside $\MM$.}
+Every cubic bent $f\notin\MM$ satisfies
+$\deg\dual f\ge4$ by A. This includes the
+\href{https://doi.org/10.1007/s10623-019-00712-y}{\textcolor{sea}{Polujan--Pott constructions}}
+outside $\MM$.
+
+\tagline{2}\textbf{Self-duality and anti-self-duality.}
+If $\dual f=f$ or $f\oplus1$ for cubic bent $f$, the dual is cubic.
+Hence $f\in\MM$ by A, and $6\mid2m$ by A$_2$ if $f$ has no affine derivatives.
+
+\tagline{3}\textbf{Reduction to quadratic permutations.}
+In the coordinates of A, cubic bent functions with cubic duals correspond to quadratic
+permutations $\pi$ of $V_m$ with quadratic inverse and functions $h$ such that
+$\deg h,\deg(h\circ\pi^{-1})\le3$. Indeed, summing over $x$ gives
+\[
+ F(x,z)=x\cdot\pi(z)+h(z)
+ \quad\Longrightarrow\quad
+ \dual F(u,v)=v\cdot\pi^{-1}(u)+h(\pi^{-1}(u)).
+\]
+Taking first differences in $x$ and $v$ recovers the coordinates of the two
+permutations. Setting $x=0$ and $v=0$ recovers the two remaining functions.
+
+\tagline{Q1}\textbf{Sharp bound.} What is the exact dimension-independent supremum
+\[
+ S_3=\sup\bigl\{|\Phi(f,g)|:\ n\ge0,\ f,g:V_n\to\F,\
+       \deg f,\deg g\le3,\ |\Phi(f,g)|<1\bigr\}?
+\]
+The three-variable example below and B give
+$5/\sqrt{32}\le S_3\le\sqrt{1-2^{-30}}$.
+
+\tagline{Q2}\textbf{Higher degrees.} For each $d\ge4$, is there a $\delta_d>0$ such that in every dimension
+$\deg f,\deg g\le d$ and $|\Phi(f,g)|<1$ imply $1-|\Phi(f,g)|^2\ge\delta_d$?
+Or is three the last such degree?
+
+\tagline{Lean 4}\cmd{CubicBentDuals} provides a reusable, standalone Lean 4 / Mathlib
+v4.35.0 formalization of Boolean algebraic degree, directional derivatives,
+Walsh bent duality and $\MM$ membership, with no proof placeholders.
+
+\topic{Small dimensions}
+For $f(x)=x_1x_2x_3$ the Walsh magnitudes are $6$ at zero and $2$ elsewhere.
+Take $g(y)=1$ exactly when $W_f(y)<0$.
+Then $g$ is cubic and $\Phi=(6+7\cdot2)/(8\sqrt8)=5/\sqrt{32}$.
+
+For each ordered cubic pair we compared the squared integer numerator of
+$\Phi$ with $N^3$. For $n=4$ the cubic truth tables are exactly those of even
+weight, since their parity is the coefficient of the full monomial.
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$n$ & Functions & Bent & Ordered pairs & $|\Phi|=1$ & Largest $|\Phi|^2<1$\\
+\midrule
+0 & 2 & 2 & 4 & 4 & ---\\
+1 & 4 & 0 & 16 & 0 & $1/2$\\
+2 & 16 & 8 & 256 & 16 & $1/4$\\
+3 & 256 & 0 & 65,536 & 0 & $25/32$\\
+4 & 32,768 & 896 & 1,073,741,824 & 1,792 & $9/16$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\tagline{Six variables}
+For the involution $P(a,b,c)=(a+b+bc,b+c+ca,c+a+ab)$, the functions
+$f(x,z)=x\cdot P(z)$ and $g(y,t)=P(y)\cdot t$ are dual. Both have degree
+exactly three. Direct evaluation for each gives 63 nonzero directions with
+derivative degree two and Walsh values $+8$ and $-8$ with multiplicities
+36 and 28.
+
+\medskip
+{\footnotesize\color{muted}
+A. Polujan and A. Pott, \emph{Cubic bent functions outside the completed
+Maiorana--McFarland class} (2020).
+\par\href{https://doi.org/10.1007/s10623-019-00712-y}{doi:10.1007/s10623-019-00712-y}.}
+
+\newpage
+\parttitle{4}{Lean 4 Verification Map}
+The library entry point is \cmd{import CubicBentDuals}. The table omits the
+\cmd{CubicBentDuals} namespace prefix. The last column gives the lines in
+\cmd{Verify.lean} that print each type and its proof dependencies.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Result & Declaration & Verification\\
+\midrule
+\multicolumn{3}{@{}l}{\tagline{Classification.lean}}\\
+A & \texttt{cubic\_bent\_cubic\_dual\_mem\_Msharp} & 31--32\\
+A$'$ & \texttt{cubic\_bent\_cubic\_dual\_exists\_Msubspace} & 34--35\\
+A$_2$ & \texttt{radical\_free\_cubic\_bent\_cubic\_dual\_six\_dvd} & 37--38\\
+\addlinespace[3pt]
+\multicolumn{3}{@{}l}{\tagline{UnitIsolation.lean}}\\
+B & \texttt{unit\_isolation} & 40--41\\
+Signed check & \texttt{signed\_check\_gap} & 43--44\\
+Parity & \texttt{support\_parity} & 46--47\\
+Affine flat & \texttt{exact\_concentration} & 49--50\\
+\addlinespace[3pt]
+\multicolumn{3}{@{}l}{\tagline{Consequences.lean}}\\
+B on functions & \texttt{unit\_isolation\_functions} & 52--53\\
+Duals and $\MM$ & \texttt{unit\_isolation\_classification} & 55--56\\
+\addlinespace[3pt]
+\multicolumn{3}{@{}l}{\tagline{Verify.lean}\textnormal{at the repository root}}\\
+Six variables & \texttt{Six.witness}, \texttt{Six.exact\_degrees} & 164--167\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\topic{Independent statement checks}
+\cmd{audit/Statements.lean} defines the dot product by a sum in $\F$,
+the Walsh transform by a signed integer sum and $\Phi$ with denominator
+$N\sqrt N$. It proves agreement with the library. It also proves that
+vanishing fourth differences, \cmd{Degree 3} and representation by lists of
+monomials of arity at most three are equivalent. The empty product is one.
+
+The file derives all seven principal statements in this language using the
+library proofs. In particular, \cmd{A\_cosets} produces an injective linear
+map $\iota:V_m\to V_{2m}$ independent of the base point $x$ and proves
+\[
+ \forall x\in V_{2m}\ \exists s\in V_m,\ r\in\F\ \forall u\in V_m,\qquad
+ f(x+\iota(u))=u\cdot s+r .
+\]
+In \cmd{A\_div} the excluded derivatives
+are exactly those of the form $x\cdot s+r$. The check of B uses arbitrary
+functions, the absolute value and the inclusive threshold.
+
+\topic{Reproduction and scope}
+The audited library revision is \cmd{4ac6cedfa8b2e07dec006756f0f900adc9a39bb2}.
+Only dependency files were hardlinked in the fresh local clone.
+All nine revisions matched the manifest. With the dependencies in place,
+these commands run from the repository root.
+\begin{quote}
+\ttfamily\small
+lake -{}-no-cache -{}-wfail build\\
+lake env lean Verify.lean\\
+lake env lean audit/Statements.lean
+\end{quote}
+All 185 library modules built without warnings in 3,326 jobs. A separate
+Lean kernel replay checked all 2,017 library theorems. The seven statements
+and their reformulations depend only on \cmd{propext}, \cmd{Classical.choice}
+and \cmd{Quot.sound}. The small-dimension counts on page 3 were computed
+independently of Lean.
+\end{document}
