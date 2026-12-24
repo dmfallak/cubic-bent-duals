@@ -2,6 +2,9 @@
 
 This Lean 4 library proves the classification, its M-subspace formulation, a divisibility theorem, and a dimension-independent isolation bound for the normalized Walsh correlation. Throughout, *cubic* means algebraic degree at most three.
 
+* **Preprint note (4 pages):** [audit/CubicBentDuals.pdf](audit/CubicBentDuals.pdf) ([LaTeX source](audit/CubicBentDuals.tex))
+* **Statement and axiom audits:** [Verify.lean](Verify.lean) and independent reformulation [audit/Statements.lean](audit/Statements.lean)
+
 ## Statements
 
 Let $V_n=\mathbb F_2^n$, with $x\cdot y=\bigoplus_i x_i y_i$. For $f,g:V_n\to\mathbb F_2$, put
@@ -32,7 +35,7 @@ $$
 
 Consequently $n=2m$ and both functions belong to $\mathcal M^\#$. For a single $b\in\mathbb F_2$, the dual of $f$ is $g\oplus b$ and the dual of $g$ is $f\oplus b$. The proof of these consequences is in [Consequences.lean](CubicBentDuals/Consequences.lean).
 
-Lean mechanizes A, A′, A₂, and B. The paper treats EA-equivalence to direct sums of six-variable Rothaus class-4 blocks and deterministic sign recovery separately. Both lie outside this formalization.
+This repository mechanizes A, A′, A₂, and B (matching the four-page preprint note [audit/CubicBentDuals.pdf](audit/CubicBentDuals.pdf)). Further structural extensions such as EA-equivalence to direct sums of six-variable Rothaus class-4 blocks and deterministic sign recovery lie outside this formalization.
 
 ## Build and audit
 
@@ -42,9 +45,10 @@ Lean and Mathlib are pinned to **v4.35.0**. With Elan installed, run the followi
 lake exe cache get
 lake build
 lake env lean Verify.lean
+lake env lean audit/Statements.lean
 ~~~
 
-[Verify.lean](Verify.lean) prints the definitions and degree equations, checks the theorem types, and lists each proof's dependencies. The expected list contains only `propext`, `Classical.choice`, and `Quot.sound`. Import `CubicBentDuals` to use the library. All declarations below are in that namespace.
+[Verify.lean](Verify.lean) prints the library definitions and degree equations, checks the theorem types, and lists each proof's dependencies. [audit/Statements.lean](audit/Statements.lean) re-states all seven principal results from scratch using vanishing fourth differences and sums over $\mathbb F_2$, proves equivalence with the library definitions, and verifies their axiom dependencies independently. In both files, the dependency list contains only `propext`, `Classical.choice`, and `Quot.sound`. Import `CubicBentDuals` to use the library. All declarations below are in that namespace.
 
 | Result | Lean declaration | Source | Verification |
 | --- | --- | --- | --- |
