@@ -15,7 +15,7 @@ W_f(y)=\sum_{x\in V_n}(-1)^{f(x)+x\cdot y},
 \Phi(f,g)=\frac{\sum_{y\in V_n} W_f(y)(-1)^{g(y)}}{(\sqrt{2^n})^3}.
 $$
 
-**Theorem A.** Suppose $n=2m$, both functions are cubic, and $W_f(y)=2^m(-1)^{g(y)}$ for every $y$. Then $f\in\mathcal M^\#$. In suitable linear coordinates,
+**Theorem A.** Suppose $n=2m$, both functions are cubic, and $W_f(y)=2^m(-1)^{g(y)}$ for every $y$. Then $f\in\mathcal{M}^\sharp$. In suitable linear coordinates,
 
 $$
 f(L(x,z))=x\cdot\pi(z)\oplus h(z)
@@ -23,7 +23,7 @@ $$
 
 for a linear isomorphism $L:V_m\times V_m\to V_{2m}$, a permutation $\pi$ of $V_m$, and an arbitrary Boolean function $h$ on $V_m$.
 
-**Theorem A′ (Dillon form).** Under the same hypotheses there exists an $m$-dimensional subspace $U$ such that $f$ is affine on every coset of $U$. Lean gives $U=L(V_m\times\{0\})$ and proves $D_vD_u f(x)=0$ for all $u,v\in U$ and all $x\in V_{2m}$.
+**Theorem A′ (Dillon form).** Under the same hypotheses there exists an $m$-dimensional subspace $U$ such that $f$ is affine on every coset of $U$. Lean gives $U=L(V_m\times\lbrace 0\rbrace)$ and proves $D_vD_u f(x)=0$ for all $u,v\in U$ and all $x\in V_{2m}$.
 
 **Theorem A₂.** If, in addition, $D_a f$ is nonaffine for every $a\ne0$, then $6\mid 2m$. The hypothesis concerns $f$ alone.
 
@@ -33,7 +33,7 @@ $$
 1-|\Phi(f,g)|^2\le 2^{-30} \quad\Longrightarrow\quad |\Phi(f,g)|=1.
 $$
 
-Consequently $n=2m$ and both functions belong to $\mathcal M^\#$. For a single $b\in\mathbb F_2$, the dual of $f$ is $g\oplus b$ and the dual of $g$ is $f\oplus b$. The proof of these consequences is in [Consequences.lean](CubicBentDuals/Consequences.lean).
+Consequently $n=2m$ and both functions belong to $\mathcal{M}^\sharp$. For a single $b\in\mathbb F_2$, the dual of $f$ is $g\oplus b$ and the dual of $g$ is $f\oplus b$. The proof of these consequences is in [Consequences.lean](CubicBentDuals/Consequences.lean).
 
 This repository mechanizes A, A′, A₂, and B (matching the four-page preprint note [audit/CubicBentDuals.pdf](audit/CubicBentDuals.pdf)). Further structural extensions such as EA-equivalence to direct sums of six-variable Rothaus class-4 blocks and deterministic sign recovery lie outside this formalization.
 
