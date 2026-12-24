@@ -68,7 +68,7 @@ lake env lean audit/Statements.lean
 * [`Degree d f`](CubicBentDuals/Isolation/Degree.lean#L15) is the upper bound $\deg f\le d$. At zero it says $\forall x,y,\ f(x)=f(y)$. At $d+1$ it says $\forall a,\ \deg(D_a f)\le d$.
 * [`walsh ψ y`](CubicBentDuals/Preliminaries/Walsh.lean#L51) is $\sum_x\psi(x)(-1)^{x\cdot y}$ over the integers. [`IsBentDual f g`](CubicBentDuals/Classification.lean#L24) says exactly $\forall y,\ W_f(y)=2^m(-1)^{g(y)}$. Its sign is fixed.
 * [`InCompletedMM f`](CubicBentDuals/Classification.lean#L30) quantifies over a bijection $L$, requires $L(u+v)=L(u)+L(v)$, and asserts the displayed formula of A for some permutation $\pi$ and function $h$. Additivity is linearity over $\mathbb F_2$.
-* [`HasNoAffineDerivative f`](CubicBentDuals/Classification.lean#L37) means $\forall a\ne0,\ \neg\operatorname{Degree}(1,D_a f)$, excluding constant derivatives as well.
+* [`HasNoAffineDerivative f`](CubicBentDuals/Classification.lean#L37) means $\forall a\ne0,\ \neg\mathrm{Degree}(1,D_a f)$, excluding constant derivatives as well.
 * [`Phase n`](CubicBentDuals/Preliminaries/Phases.lean) is a list of monomials of arity $0$ through $3$. `phaseBit` evaluates their XOR, with empty product one. [`walshCorrelation P Q`](CubicBentDuals/Preliminaries/Walsh.lean#L101) is $\Phi(\mathrm{phaseBit}(P),\mathrm{phaseBit}(Q))$. [`degree_subst`](CubicBentDuals/Isolation/Degree.lean#L104) applied to the identity gives the degree bound. [`exists_phase_of_degree_three`](CubicBentDuals/Classification.lean#L179) proves the converse. `functionCorrelation` uses the same sum directly on Boolean functions.
 
 ### Checks and concentration
