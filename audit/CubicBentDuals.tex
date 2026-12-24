@@ -8,6 +8,7 @@
 \usepackage[left=24mm,right=24mm,top=26mm,bottom=25mm,
   headheight=15pt,headsep=10mm,footskip=12mm]{geometry}
 \usepackage[hidelinks,pdftitle={Cubic bent functions with cubic duals},
+  pdfauthor={Devin Fallak},
   pdfsubject={The completed Maiorana-McFarland class and isolation at unit Walsh correlation}]{hyperref}
 \definecolor{ink}{HTML}{172F40}
 \definecolor{sea}{HTML}{006761}
@@ -17,7 +18,7 @@
 \fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\small\color{sea} BOOLEAN FUNCTIONS}
 \fancyhead[R]{\sffamily\small\color{muted}Cubic bent functions with cubic duals}
-\fancyfoot[L]{\sffamily\small\color{muted}CubicBentDuals \enspace / \enspace \texttt{4ac6cedfa8b2}}
+\fancyfoot[L]{\sffamily\small\color{muted}CubicBentDuals \enspace / \enspace Preprint}
 \fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage\enspace / \enspace 4}
 \renewcommand{\headrule}{\color{line}\hrule height .55pt}
 \renewcommand{\footrule}{\color{line}\hrule height .45pt}
@@ -40,6 +41,7 @@
 \pdfbookmark[1]{Statements}{part1}
 \titleline{Cubic bent functions with cubic duals}
 {\large\itshape The completed Maiorana--McFarland class and unit isolation\par}
+{\sffamily\color{muted}Devin Fallak\enspace\textperiodcentered\enspace December 2026\par}
 
 \topic{Statements}
 Let $V_n=\F^n$ and $N=2^n$. We write $+$ for addition in $\F$ and use the
@@ -180,7 +182,7 @@ $\deg\dual f\ge4$ by A. This includes the
 outside $\MM$.
 
 \tagline{2}\textbf{Self-duality and anti-self-duality.}
-If $\dual f=f$ or $f\oplus1$ for cubic bent $f$, the dual is cubic.
+If $\dual f=f$ or $\dual f=f+1$ for cubic bent $f$, the dual is cubic.
 Hence $f\in\MM$ by A, and $6\mid2m$ by A$_2$ if $f$ has no affine derivatives.
 
 \tagline{3}\textbf{Reduction to quadratic permutations.}
@@ -240,11 +242,20 @@ exactly three. Direct evaluation for each gives 63 nonzero directions with
 derivative degree two and Walsh values $+8$ and $-8$ with multiplicities
 36 and 28.
 
+\tagline{Sharpness of A$_2$}
+Direct sums of this pair realize every positive multiple of six. Walsh transforms
+multiply, and every nonzero direction gives a derivative of degree two on
+at least one block. Without the cubic-dual hypothesis, Canteaut and Charpin
+proved that cubic bent functions with no affine derivatives exist for every
+even $n\ge6$ except $8$.
+
 \medskip
 {\footnotesize\color{muted}
-A. Polujan and A. Pott, \emph{Cubic bent functions outside the completed
-Maiorana--McFarland class} (2020).
-\par\href{https://doi.org/10.1007/s10623-019-00712-y}{doi:10.1007/s10623-019-00712-y}.}
+A. Canteaut and P. Charpin,
+\href{https://doi.org/10.1109/TIT.2003.814476}{\emph{Decomposing bent functions}},
+IEEE Trans. Inform. Theory \textbf{49}(8) (2003), Thm.~4.\par
+A. Polujan and A. Pott, \href{https://doi.org/10.1007/s10623-019-00712-y}{\emph{Cubic bent functions outside the completed
+Maiorana--McFarland class}} (2020).\par}
 
 \newpage
 \parttitle{4}{Lean 4 Verification Map}
@@ -298,18 +309,16 @@ are exactly those of the form $x\cdot s+r$. The check of B uses arbitrary
 functions, the absolute value and the inclusive threshold.
 
 \topic{Reproduction and scope}
-The audited library revision is \cmd{4ac6cedfa8b2e07dec006756f0f900adc9a39bb2}.
-Only dependency files were hardlinked in the fresh local clone.
-All nine revisions matched the manifest. With the dependencies in place,
-these commands run from the repository root.
+With Elan installed, run the following commands from the root of a fresh
+checkout. The first retrieves the precompiled Mathlib files.
 \begin{quote}
 \ttfamily\small
-lake -{}-no-cache -{}-wfail build\\
+lake exe cache get\\
+lake build\\
 lake env lean Verify.lean\\
 lake env lean audit/Statements.lean
 \end{quote}
-All 185 library modules built without warnings in 3,326 jobs. A separate
-Lean kernel replay checked all 2,017 library theorems. The seven statements
+A separate Lean kernel replay checked all 2,017 library theorems. The seven statements
 and their reformulations depend only on \cmd{propext}, \cmd{Classical.choice}
 and \cmd{Quot.sound}. The small-dimension counts on page 3 were computed
 independently of Lean.
