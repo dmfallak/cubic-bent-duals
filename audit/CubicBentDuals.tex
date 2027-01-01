@@ -1,33 +1,25 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt]{article}
+
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{mathpazo}
-\usepackage[scale=.91]{tgheros}
-\usepackage{microtype,xcolor,fancyhdr,booktabs,lastpage}
-\usepackage[left=24mm,right=24mm,top=26mm,bottom=25mm,
-  headheight=15pt,headsep=10mm,footskip=12mm]{geometry}
-\usepackage[hidelinks,pdftitle={Cubic bent functions with cubic duals},
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={Cubic bent functions with cubic duals},
   pdfauthor={Devin Fallak},
   pdfsubject={The completed Maiorana-McFarland class and isolation at unit Walsh correlation}]{hyperref}
-\definecolor{ink}{HTML}{172F40}
-\definecolor{sea}{HTML}{006761}
-\definecolor{muted}{HTML}{455E6A}
-\definecolor{line}{HTML}{A2BFC1}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\sffamily\bfseries\small\color{sea} BOOLEAN FUNCTIONS}
-\fancyhead[R]{\sffamily\small\color{muted}Cubic bent functions with cubic duals}
-\fancyfoot[L]{\sffamily\small\color{muted}CubicBentDuals \enspace / \enspace Preprint}
-\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage\enspace / \enspace \pageref{LastPage}}
-\renewcommand{\headrule}{\color{line}\hrule height .55pt}
-\renewcommand{\footrule}{\color{line}\hrule height .45pt}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\topic}[1]{\par\addvspace{10pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak\vspace{1pt}}
-\newcommand{\subtopic}[1]{\par\addvspace{8pt}{\sffamily\bfseries\color{sea}#1\par}\nobreak}
-\newcommand{\titleline}[1]{{\fontsize{23}{27}\selectfont\bfseries #1\par}}
-\newcommand{\tagline}[1]{{\sffamily\bfseries\color{sea}#1}\enspace}
+
+% Theorem environments
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+
+% Mathematical macros
 \newcommand{\F}{\mathbb F_2}
 \newcommand{\MM}{\mathcal M^\#}
 \newcommand{\dual}[1]{\widetilde{#1}}
@@ -40,28 +32,37 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\End}{\operatorname{End}}
 \newcommand{\Span}{\operatorname{span}}
-\newcommand{\parttitle}[2]{\pdfbookmark[1]{#2}{part#1}\titleline{#2}\smallskip}
 
-\newtheoremstyle{clean}%
-  {6pt}{4pt}{}{}{\sffamily\bfseries\color{sea}}{.}{0.6em}{}
-\theoremstyle{clean}
-\newtheorem{lemma}{Lemma}[section]
-\newtheorem{proposition}[lemma]{Proposition}
-\newtheorem{theorem}[lemma]{Theorem}
-\newtheorem{corollary}[lemma]{Corollary}
-\renewenvironment{proof}[1][Proof]{\par\noindent{\sffamily\bfseries\itshape\color{muted}#1.}\enspace\ignorespaces}{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil$\square${\parfillskip=0pt\finalhyphendemerits=0\par}\addvspace{4pt}}
+\title{\textbf{Cubic Bent Functions with Cubic Duals}\\[0.35em]
+\large The Completed Maiorana--McFarland Class and Unit Isolation}
+\author{Devin Fallak\thanks{Email: \texttt{dmfallak@gmail.com}. Standalone Lean~4 and Python verification artifacts are released under the Apache-2.0 license. \emph{AI-assistance disclosure:} large language model coding and reasoning assistants were used under the author's direction for proof exploration, Lean~4 formalization, Python verification scripts, and manuscript drafting; all mechanized theorems are kernel-checked by Lean~4 under strictly standard axioms and all written proofs have been audited by the author.}}
+\date{January 2027}
 
-\raggedbottom
 \begin{document}
-\color{ink}
-\setlength{\abovedisplayskip}{6pt}
-\setlength{\belowdisplayskip}{6pt}
-\pdfbookmark[1]{Statements}{part1}
-\titleline{Cubic bent functions with cubic duals}
-{\large\itshape The completed Maiorana--McFarland class and unit isolation\par}
-{\sffamily\color{muted}Devin Fallak\enspace\textperiodcentered\enspace December 2026\par}
+\maketitle
 
-\topic{1.\enspace Statements}
+\begin{abstract}
+We prove that every cubic bent function $f$ on $\F^{2m}$ whose dual $\dual f$ is
+also cubic belongs to the completed Maiorana--McFarland class $\MM$ (Theorem~A),
+equivalently admitting an $m$-dimensional subspace on every coset of which $f$ is
+affine (Theorem~A$'$, Dillon's criterion). If in addition $f$ has no affine nonzero
+directional derivatives, then $6\mid 2m$, and this divisibility is sharp
+(Theorem~A$_2$). A standalone structural step of independent interest shows that
+every quadratic permutation on $\F^n$ ($n\ge 1$) with a quadratic inverse admits a
+nonzero scalar component of polar rank at most~$2$, i.e., nonlinearity at most
+$2^{n-2}$ (Theorem~\ref{thm:perm-cutoff}). More generally, for arbitrary cubic
+Boolean functions $f,g$ on $\F^n$ in every dimension $n\ge 0$, the normalized
+Walsh correlation $\Phi(f,g)$ is isolated at unit magnitude:
+$1-|\Phi(f,g)|^2\le 2^{-30}$ implies $|\Phi(f,g)|=1$, forcing $n=2m$ and
+$f,g\in\MM$ (Theorem~B). We present a self-contained algebraic proof of
+Theorems~A, A$'$, A$_2$, and~\ref{thm:perm-cutoff} under exact duality, while all
+main results---including Theorem~B and its support-parity consequences---are
+formally verified in a standalone Lean~4 library (\cmd{CubicBentDuals}) with zero
+placeholders and strictly standard axioms, accompanied by independent Lean and
+Python audits.
+\end{abstract}
+
+\section{Statements}
 Let $V_n=\F^n$ and $N=2^n$. We write $+$ for addition in $\F$ and use the
 standard dot product. For Boolean functions $f,g$ on $V_n$, put
 \[
@@ -80,10 +81,11 @@ $y$. Its dual $\dual f$ is determined by
                  W_f(y)=2^m(-1)^{\dual f(y)} \qquad (y\in V_{2m}).
 \]
 
-\subtopic{Classification}
+\subsection{Classification}
 Assume that $f$ is bent on $V_{2m}$ and that both $f$ and $\dual f$ are cubic.
 
-\tagline{Theorem A}We have $f\in\MM$, the completed Maiorana--McFarland class.
+\paragraph{Theorem A.}
+We have $f\in\MM$, the completed Maiorana--McFarland class.
 For some linear isomorphism $L:V_m\times V_m\to V_{2m}$, permutation $\pi$ of $V_m$
 and Boolean $h$ on $V_m$,
 \[
@@ -93,17 +95,20 @@ This form absorbs input translations and affine output terms. Translating by
 $(u,v)$ and adding $a\cdot x+b\cdot z+c$ replaces $\pi(z)$ by $\pi(z+v)+a$,
 still a permutation. The remaining terms depend only on $z$.
 
-\tagline{Theorem A$'$ \enspace Dillon form}There is an $m$-dimensional subspace $U$ such
+\paragraph{Theorem A$'$ (Dillon form).}
+There is an $m$-dimensional subspace $U$ such
 that $f$ is affine on every coset of $U$. Equivalently,
 $D_vD_u f(x)=0$ for all $u,v\in U$ and all $x\in V_{2m}$. By Dillon's
 $\MM$ criterion~\cite[p.~102]{Dillon1974}, this is equivalent to Theorem~A.
 
-\tagline{Theorem A$_2$}If $D_a f$ is nonaffine for every $a\ne0$, then
+\paragraph{Theorem A$_2$.}
+If $D_a f$ is nonaffine for every $a\ne0$, then
 $6\mid 2m$. This extra hypothesis concerns $f$ alone and excludes constant
 derivatives as well.
 
-\subtopic{Isolation at unit correlation}
-\tagline{Theorem B}For any cubic $f,g$ on $V_n$, in every dimension $n\ge0$,
+\subsection{Isolation at unit correlation}
+\paragraph{Theorem B.}
+For any cubic $f,g$ on $V_n$, in every dimension $n\ge0$,
 \[
         1-|\Phi(f,g)|^2\le 2^{-30}
         \qquad\Longrightarrow\qquad |\Phi(f,g)|=1 .
@@ -112,7 +117,7 @@ In this case $n=2m$ and $f,g\in\MM$. There is a single $b\in\F$ such that
 $\dual f=g+b$ and $\dual g=f+b$. The hypothesis allows either sign of
 $\Phi$ and includes the endpoint.
 
-\subtopic{Parities on the support}
+\subsection{Parities on the support}
 For $\ell_c(x)=c\cdot x$ let $p(c)=\Phi(f+\ell_c,g)^2$ and
 $C(u)=\sum_c(-1)^{u\cdot c}p(c)$. Parseval gives $\sum_c p(c)=1$.
 For cubic $f,g$, each signed check $C(u)$ is itself a correlation of two
@@ -124,9 +129,7 @@ so $q=0$ as $q<1/2$. The parity holds on the entire support. Applying this
 to each defining equation shows that any affine flat of mass at least
 $1-2^{-32}$ contains the entire support.
 
-\newpage
-\setcounter{section}{2}
-\parttitle{2}{\texorpdfstring{Proof of Theorems A, A$'$, and A$_2$}{Proof of Theorems A, A', and A2}}
+\section{\texorpdfstring{Proof of Theorems A, A$'$, and A$_2$}{Proof of Theorems A, A', and A2}}
 The Lean library proves Theorem~B first and obtains A as the $\Phi=1$ case.
 Under exact duality ($\Phi=1$), however, all analytic machinery of~B---the
 $\tau$-averaging invariant, active-label density budgets, and near-unit width
@@ -161,7 +164,7 @@ for any bilinear form $B$ on $W$ and subspace $H\le W$,
 since deleting $\codim_W(H)$ rows and columns from a matrix for $B$ drops its
 rank by at most $2\codim_W(H)$.
 
-\subtopic{2.1\enspace Exact Walsh duality and derivative-slice duality}
+\subsection{Exact Walsh duality and derivative-slice duality}
 
 \begin{lemma}[Derivative duality and quadratic Walsh transforms]\label{lem:deriv-dual}
 Let $f,g:W\to\F$ be cubic exact bent duals on $(W,\langle\cdot,\cdot\rangle)$
@@ -250,7 +253,7 @@ $Q(u'+t)=Q(u')+Q(t)+K(u',t)$:
 Multiplying by $\varepsilon(y)(-1)^{Q(t)}2^{d/2}$ gives the displayed formula.
 \end{proof}
 
-\subtopic{2.2\enspace Minimum-rank image periods}
+\subsection{Minimum-rank image periods}
 
 We now show that at a minimum positive polar rank $d$, the dual function $g$
 has vanishing second differences along $L=\im T(a)$ and along $\supp(W_{D_a f})$.
@@ -616,7 +619,7 @@ $D_x g(w+b_0)=D_x g(w)$ for all $w\in W$, $x,t\in L$. Since
 $\supp(W_{D_a f})=b_0+L$, both assertions follow.
 \end{proof}
 
-\subtopic{2.3\enspace Removable permutation block and rank-two cutoff}
+\subsection{Removable permutation block and rank-two cutoff}
 
 Now suppose $f,g:W\to\F$ are cubic exact bent duals with $\rad(T)=\rad(U)=0$,
 and let $d:=\min\bigl(\min_{u\ne0}\rk T(u),\min_{v\ne0}\rk U(v)\bigr)\ge2$,
@@ -1063,7 +1066,7 @@ same $H,D$ and any fixed complements $Z$ to $D^\perp$ and $X$ to $H^\perp$
 realize Proposition~\ref{prop:block}.
 \end{proof}
 
-\subtopic{2.4\enspace Radical-free six-variable descent and proof of Theorem A$_2$}
+\subsection{Radical-free six-variable descent and proof of \texorpdfstring{Theorem A$_2$}{Theorem A2}}
 
 \begin{lemma}[Three-space cap and Fano rigidity]\label{lem:three-cap}
 In the setting of Corollary~\ref{thm:cutoff}, decompose $W=H\oplus Z\oplus C=D\oplus X\oplus C'$
@@ -1175,7 +1178,7 @@ $2m-6$ with $\rad(T|_C)=\rad(U|_C)=0$, so $6\mid(2m-6)$ by induction and
 hence $6\mid 2m$.
 \end{proof}
 
-\subtopic{2.5\enspace Nonzero-radical splitting and proof of Theorems A and A$'$}
+\subsection{Nonzero-radical splitting and proof of \texorpdfstring{Theorems A and A$'$}{Theorems A and A'}}
 
 To assemble an $m$-dimensional $\mathcal M$-subspace globally, we induct on a
 family $\{(f_i,g_{F(i)})\}_{i\in I}$ of exact cubic bent duals on
@@ -1332,8 +1335,7 @@ duality gives $B_{F(i)}A_i=\mathrm{id}_R$, $A_i B_{F(i)}=\mathrm{id}_S$, and
 $\langle A_i x,x\rangle=0$ (hence $\langle A_i x,x'\rangle=\langle A_i x',x\rangle$
 on $R$, and symmetrically $\langle B_j y,y'\rangle=\langle B_j y',y\rangle$ on
 $S$). Three structural facts follow immediately:
-\vspace{-4pt}
-\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\begin{enumerate}
 \item[(i)] $A_i(R\cap S^\perp)=S\cap R^\perp$: if $r\in R\cap S^\perp$, then
 $\langle A_i r,x\rangle=\langle A_i x,r\rangle=0$ for all $x\in R$ (as
 $A_i x\in S$), so $A_i(R\cap S^\perp)\subseteq S\cap R^\perp$; symmetrically
@@ -1368,18 +1370,15 @@ $A_i(H)\subseteq D$; by injectivity of $A_i$ and $\dim H=\dim D$, we obtain
 $A_i(H)=D$ and $B_{F(i)}(D)=H$, with $H\subseteq D^\perp$ and
 $p:=\dim H=\dim D>0$ (if $H=0$, then $D=0$, forcing $S=0$ and $R=0$).
 \end{enumerate}
-\vspace{-4pt}
 Choose paired complements
 $W=H\oplus Z\oplus C=D\oplus X\oplus C'$ ($\dim C=\dim W-2p<\dim W$) as in
 Lemma~\ref{lem:three-cap}. For each $i\in I$, $A_i$ induces a linear
 isomorphism $R_i:Z\to X$ and offset $c_i\in X$ (from $D_x f_i(0)$) such that
-\vspace{-2pt}
 \[
  f_i(x,z,w)=\langle x,R_i z+c_i\rangle+f_{i,z}(w),
  \qquad
  g_{F(i)}(y,t,v)=\langle y,R_i^{-1}(t+c_i)\rangle+g_{F(i),t}(v).
 \]
-\vspace{-2pt}
 Summing over $x\in H$ shows $(f_{i,z},g_{F(i),R_i z+c_i})$ are exact cubic bent
 duals on $(C,\langle\cdot,\cdot\rangle_C)$ with relabeling
 $F'(i,z)=(F(i),R_i z+c_i)$, which is again triangular. By induction we obtain
@@ -1395,8 +1394,7 @@ $W_{f\circ L}(u,0)=0$, contradicting bentness; hence $\pi$ is a permutation,
 proving Theorem~A (which is Dillon's $\MM$ criterion~\cite[p.~102]{Dillon1974}).
 \end{proof}
 
-\vspace{-4pt}
-\subtopic{2.6\enspace Remark on Theorem B (Unit isolation)}
+\subsection{Remark on Theorem B (Unit isolation)}
 To establish Theorem~B from $1-|\Phi(f,g)|^2\le 2^{-30}$, the Lean
 formalization carries the same induction on families $(f_i,g_i)$ with
 correlations $r_i$, maintaining the invariant
@@ -1409,17 +1407,12 @@ second differences on $U$ are affine in $i$ and vanish on active labels, hence
 everywhere; summing over $x$ writes $\Phi(f,g)$ as the bias of a degree-$6$
 Boolean function, whose minimum nonzero weight $2^{-6}$ forces $|\Phi(f,g)|=1$.
 
-\newpage
-\begingroup
-\setlength{\parskip}{3.8pt}
-\setlength{\abovedisplayskip}{4pt}
-\setlength{\belowdisplayskip}{4pt}
-\parttitle{3}{Consequences, Examples \& Open Questions}
-\vspace{-4pt}
-\tagline{1}\textbf{Obstruction outside $\MM$.}
+\section{Consequences, Examples, and Open Questions}
+
+\paragraph{1. Obstruction outside $\MM$.}
 Every cubic bent $f\notin\MM$ satisfies
 $\deg\dual f\ge4$ by Theorem~A. This includes the
-\href{https://doi.org/10.1007/s10623-019-00712-y}{\textcolor{sea}{Polujan--Pott constructions}}~\cite{PolujanPott2020}
+\href{https://doi.org/10.1007/s10623-019-00712-y}{Polujan--Pott constructions}~\cite{PolujanPott2020}
 outside $\MM$. Direct Walsh evaluation of the two $10$-variable functions
 $h_3^{10},h_4^{10}\notin\MM$ from Appendix~A of~\cite{PolujanPott2020} gives
 $\deg\dual{h_3^{10}}=\deg\dual{h_4^{10}}=4$ ($95$ and $126$ quartic monomials;
@@ -1428,11 +1421,11 @@ $h_2^{10}$ in the same appendix lie in $\MM$ yet also have degree-$4$ duals
 ($107$ and $84$ quartic monomials), so the converse of Theorem~A fails and
 having a cubic dual is a genuine restriction even inside $\MM$.
 
-\tagline{2}\textbf{Self-duality and anti-self-duality.}
+\paragraph{2. Self-duality and anti-self-duality.}
 If $\dual f=f$ or $\dual f=f+1$ for cubic bent $f$, the dual is cubic.
 Hence $f\in\MM$ by A, and $6\mid2m$ by A$_2$ if $f$ has no affine derivatives.
 
-\tagline{3}\textbf{Reduction to quadratic permutations.}
+\paragraph{3. Reduction to quadratic permutations.}
 In the coordinates of A, cubic bent functions with cubic duals correspond to quadratic
 permutations $\pi$ of $V_m$ with quadratic inverse and functions $h$ such that
 $\deg h,\deg(h\circ\pi^{-1})\le3$ (by Theorem~\ref{thm:perm-cutoff}, every such
@@ -1446,7 +1439,8 @@ most~$2$). Indeed, summing over $x$ gives
 Taking first differences in $x$ and $v$ recovers the coordinates of the two
 permutations. Setting $x=0$ and $v=0$ recovers the two remaining functions.
 
-\tagline{Q1}\textbf{Sharp bound.} What is the exact dimension-independent supremum
+\paragraph{Q1. Sharp bound.}
+What is the exact dimension-independent supremum
 \[
  S_3=\sup\bigl\{|\Phi(f,g)|:\ n\ge0,\ f,g:V_n\to\F,\
        \deg f,\deg g\le3,\ |\Phi(f,g)|<1\bigr\}?
@@ -1454,16 +1448,17 @@ permutations. Setting $x=0$ and $v=0$ recovers the two remaining functions.
 The three-variable example below and B give
 $5/\sqrt{32}\le S_3\le\sqrt{1-2^{-30}}$.
 
-\tagline{Q2}\textbf{Higher degrees.} For each $d\ge4$, is there a $\delta_d>0$ such that in every dimension
+\paragraph{Q2. Higher degrees.}
+For each $d\ge4$, is there a $\delta_d>0$ such that in every dimension
 $\deg f,\deg g\le d$ and $|\Phi(f,g)|<1$ imply $1-|\Phi(f,g)|^2\ge\delta_d$?
 Or is three the last such degree?
 
-\tagline{Lean 4}\cmd{CubicBentDuals} provides a reusable, standalone Lean 4 / Mathlib
+\paragraph{Lean 4.}
+\cmd{CubicBentDuals} provides a reusable, standalone Lean 4 / Mathlib
 v4.35.0 formalization of Boolean algebraic degree, directional derivatives,
 Walsh bent duality and $\MM$ membership, with no proof placeholders.
 
-\vspace{-3pt}
-\topic{Small dimensions}\label{tab:small-dims}
+\subsection{Small dimensions}
 For $f(x)=x_1x_2x_3$ the Walsh magnitudes are $6$ at zero and $2$ elsewhere.
 Take $g(y)=1$ exactly when $W_f(y)<0$.
 Then $g$ is cubic and $\Phi=(6+7\cdot2)/(8\sqrt8)=5/\sqrt{32}$.
@@ -1473,8 +1468,7 @@ below independently of Lean, comparing the squared integer numerator of $\Phi$
 with $N^3$ for every ordered cubic pair. For $n=4$ the cubic truth tables are
 exactly those of even weight, since their parity is the coefficient of the full
 monomial.
-\vspace{-3pt}
-\begin{center}
+\begin{center}\label{tab:small-dims}
 \small
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
 \toprule
@@ -1488,57 +1482,55 @@ $n$ & Functions & Bent & Ordered pairs & $|\Phi|=1$ & Largest $|\Phi|^2<1$\\
 \bottomrule
 \end{tabular*}
 \end{center}
-\vspace{-3pt}
-\tagline{Six variables}
+
+\paragraph{Six variables.}
 For the involution $P(a,b,c)=(a+b+bc,b+c+ca,c+a+ab)$, the functions
 $f(x,z)=x\cdot P(z)$ and $g(y,t)=P(y)\cdot t$ are dual. Both have degree
 exactly three. Direct evaluation for each gives 63 nonzero directions with
 derivative degree two and Walsh values $+8$ and $-8$ with multiplicities
 36 and 28.
 
-\tagline{Sharpness of A$_2$}
+\paragraph{Sharpness of A$_2$.}
 Direct sums of this pair realize every positive multiple of six. Walsh transforms
 multiply, and every nonzero direction gives a derivative of degree two on
 at least one block. Without the cubic-dual hypothesis, Canteaut and Charpin~\cite{CanteautCharpin2003}
 proved that cubic bent functions with no affine derivatives exist for every
 even $n\ge6$ except $8$.
-\endgroup
 
-\newpage
-\parttitle{4}{Lean 4 Verification Map}
-\vspace{-4pt}
+\section{Lean 4 Verification Map}
 The library entry point is \cmd{import CubicBentDuals}. The table omits the
 \cmd{CubicBentDuals} namespace prefix. The last column gives the lines in
 \cmd{Verify.lean} that print each type and its proof dependencies.
-\begin{center}
+\begin{center}\vspace{-3pt}
 \small
-\renewcommand{\arraystretch}{1.04}
+\renewcommand{\arraystretch}{0.95}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
 \toprule
 Result & Declaration & Verification\\
 \midrule
-\multicolumn{3}{@{}l}{\tagline{Classification.lean}}\\
+\multicolumn{3}{@{}l}{\textbf{Classification.lean}}\\
 A & \texttt{cubic\_bent\_cubic\_dual\_mem\_Msharp} & 31--32\\
 A$'$ & \texttt{cubic\_bent\_cubic\_dual\_exists\_Msubspace} & 34--35\\
 A$_2$ & \texttt{radical\_free\_cubic\_bent\_cubic\_dual\_six\_dvd} & 37--38\\
-\addlinespace[2pt]
-\multicolumn{3}{@{}l}{\tagline{UnitIsolation.lean}}\\
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\textbf{UnitIsolation.lean}}\\
 B & \texttt{unit\_isolation} & 40--41\\
 Signed check & \texttt{signed\_check\_gap} & 43--44\\
 Parity & \texttt{support\_parity} & 46--47\\
 Affine flat & \texttt{exact\_concentration} & 49--50\\
-\addlinespace[2pt]
-\multicolumn{3}{@{}l}{\tagline{Consequences.lean}}\\
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\textbf{Consequences.lean}}\\
 B on functions & \texttt{unit\_isolation\_functions} & 52--53\\
 Duals and $\MM$ & \texttt{unit\_isolation\_classification} & 55--56\\
-\addlinespace[2pt]
-\multicolumn{3}{@{}l}{\tagline{Verify.lean}\textnormal{at the repository root}}\\
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\textbf{Verify.lean} at the repository root}\\
 Six variables & \texttt{Six.witness}, \texttt{Six.exact\_degrees} & 164--167\\
 \bottomrule
 \end{tabular*}
-\end{center}
+\vspace{-3pt}\end{center}
 
-\topic{Independent statement checks}
+\vspace{-4pt}
+\subsection{Independent statement checks}
 \cmd{audit/Statements.lean} defines the dot product by a sum in $\F$,
 the Walsh transform by a signed integer sum and $\Phi$ with denominator
 $N\sqrt N$. It proves agreement with the library and equivalence of vanishing
@@ -1550,25 +1542,25 @@ $\forall x\ \exists s,r\ \forall u,\ f(x+\iota(u))=u\cdot s+r$,
 \cmd{A\_div} excludes derivatives $x\cdot s+r$, and \cmd{B} uses arbitrary
 functions, the absolute value and the inclusive threshold.
 
-\topic{Reproduction and scope}
+\vspace{-4pt}
+\subsection{Reproduction and scope}
 With Elan and Python~3 installed, run from the root of a fresh checkout (the
 first retrieves precompiled Mathlib files; the last reproduces the table on
 page~\pageref{tab:small-dims}, the witnesses, and the Polujan--Pott dual-degree checks):
-\begin{quote}\vspace{-3pt}
+\begin{quote}\vspace{-5pt}
 \ttfamily\small
 lake exe cache get\\
 lake build\\
 lake env lean Verify.lean\\
 lake env lean audit/Statements.lean\\
 python3 audit/small\_dimensions.py
-\vspace{-3pt}\end{quote}
+\vspace{-5pt}\end{quote}
 A separate Lean kernel replay checked all 2,017 library theorems. The seven statements
 and their reformulations depend only on \cmd{propext}, \cmd{Classical.choice}
 and \cmd{Quot.sound}.
 
-\topic{References}
-\renewcommand{\section}[2]{}
-\begin{thebibliography}{9}\footnotesize\color{muted}\setlength{\itemsep}{2pt}
+\vspace{-6pt}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
 \bibitem{CanteautCharpin2003}
 A.~Canteaut and P.~Charpin,
 \href{https://doi.org/10.1109/TIT.2003.814476}{\emph{Decomposing bent functions}},
