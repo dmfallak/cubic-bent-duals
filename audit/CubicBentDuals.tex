@@ -1,10 +1,10 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathpazo}
 \usepackage[scale=.91]{tgheros}
-\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,lastpage}
 \usepackage[left=24mm,right=24mm,top=26mm,bottom=25mm,
   headheight=15pt,headsep=10mm,footskip=12mm]{geometry}
 \usepackage[hidelinks,pdftitle={Cubic bent functions with cubic duals},
@@ -19,12 +19,13 @@
 \fancyhead[L]{\sffamily\bfseries\small\color{sea} BOOLEAN FUNCTIONS}
 \fancyhead[R]{\sffamily\small\color{muted}Cubic bent functions with cubic duals}
 \fancyfoot[L]{\sffamily\small\color{muted}CubicBentDuals \enspace / \enspace Preprint}
-\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage\enspace / \enspace 4}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage\enspace / \enspace \pageref{LastPage}}
 \renewcommand{\headrule}{\color{line}\hrule height .55pt}
 \renewcommand{\footrule}{\color{line}\hrule height .45pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
-\newcommand{\topic}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\topic}[1]{\par\addvspace{10pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak\vspace{1pt}}
+\newcommand{\subtopic}[1]{\par\addvspace{8pt}{\sffamily\bfseries\color{sea}#1\par}\nobreak}
 \newcommand{\titleline}[1]{{\fontsize{23}{27}\selectfont\bfseries #1\par}}
 \newcommand{\tagline}[1]{{\sffamily\bfseries\color{sea}#1}\enspace}
 \newcommand{\F}{\mathbb F_2}
@@ -32,7 +33,24 @@
 \newcommand{\dual}[1]{\widetilde{#1}}
 \newcommand{\cmd}[1]{{\small\texttt{#1}}}
 \newcommand{\avg}{\mathbb E}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Span}{\operatorname{span}}
 \newcommand{\parttitle}[2]{\pdfbookmark[1]{#2}{part#1}\titleline{#2}\smallskip}
+
+\newtheoremstyle{clean}%
+  {6pt}{4pt}{}{}{\sffamily\bfseries\color{sea}}{.}{0.6em}{}
+\theoremstyle{clean}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\renewenvironment{proof}[1][Proof]{\par\noindent{\sffamily\bfseries\itshape\color{muted}#1.}\enspace\ignorespaces}{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil$\square${\parfillskip=0pt\finalhyphendemerits=0\par}\addvspace{4pt}}
+
 \raggedbottom
 \begin{document}
 \color{ink}
@@ -43,7 +61,7 @@
 {\large\itshape The completed Maiorana--McFarland class and unit isolation\par}
 {\sffamily\color{muted}Devin Fallak\enspace\textperiodcentered\enspace December 2026\par}
 
-\topic{Statements}
+\topic{1.\enspace Statements}
 Let $V_n=\F^n$ and $N=2^n$. We write $+$ for addition in $\F$ and use the
 standard dot product. For Boolean functions $f,g$ on $V_n$, put
 \[
@@ -62,7 +80,7 @@ $y$. Its dual $\dual f$ is determined by
                  W_f(y)=2^m(-1)^{\dual f(y)} \qquad (y\in V_{2m}).
 \]
 
-\topic{Classification}
+\subtopic{Classification}
 Assume that $f$ is bent on $V_{2m}$ and that both $f$ and $\dual f$ are cubic.
 
 \tagline{Theorem A}We have $f\in\MM$, the completed Maiorana--McFarland class.
@@ -77,13 +95,14 @@ still a permutation. The remaining terms depend only on $z$.
 
 \tagline{Theorem A$'$ \enspace Dillon form}There is an $m$-dimensional subspace $U$ such
 that $f$ is affine on every coset of $U$. Equivalently,
-$D_vD_u f(x)=0$ for all $u,v\in U$ and all $x\in V_{2m}$.
+$D_vD_u f(x)=0$ for all $u,v\in U$ and all $x\in V_{2m}$. By Dillon's
+$\MM$ criterion~\cite[p.~102]{Dillon1974}, this is equivalent to Theorem~A.
 
 \tagline{Theorem A$_2$}If $D_a f$ is nonaffine for every $a\ne0$, then
 $6\mid 2m$. This extra hypothesis concerns $f$ alone and excludes constant
 derivatives as well.
 
-\topic{Isolation at unit correlation}
+\subtopic{Isolation at unit correlation}
 \tagline{Theorem B}For any cubic $f,g$ on $V_n$, in every dimension $n\ge0$,
 \[
         1-|\Phi(f,g)|^2\le 2^{-30}
@@ -93,7 +112,7 @@ In this case $n=2m$ and $f,g\in\MM$. There is a single $b\in\F$ such that
 $\dual f=g+b$ and $\dual g=f+b$. The hypothesis allows either sign of
 $\Phi$ and includes the endpoint.
 
-\topic{Parities on the support}
+\subtopic{Parities on the support}
 For $\ell_c(x)=c\cdot x$ let $p(c)=\Phi(f+\ell_c,g)^2$ and
 $C(u)=\sum_c(-1)^{u\cdot c}p(c)$. Parseval gives $\sum_c p(c)=1$.
 For cubic $f,g$, each signed check $C(u)$ is itself a correlation of two
@@ -106,80 +125,1120 @@ to each defining equation shows that any affine flat of mass at least
 $1-2^{-32}$ contains the entire support.
 
 \newpage
-\parttitle{2}{Proof Overview}
-The common step in A and B produces coordinates in which the first function
-is affine in half its variables. Exact duality gives $\Phi(f,\dual f)=1$, so
-the same argument applies to both theorems.
+\setcounter{section}{2}
+\parttitle{2}{\texorpdfstring{Proof of Theorems A, A$'$, and A$_2$}{Proof of Theorems A, A', and A2}}
+The Lean library proves Theorem~B first and obtains A as the $\Phi=1$ case.
+Under exact duality ($\Phi=1$), however, all analytic machinery of~B---the
+$\tau$-averaging invariant, active-label density budgets, and near-unit width
+estimates---disappears completely. We give a self-contained algebraic proof
+of Theorems~A, A$'$, and A$_2$ in the exact case.
 
-\topic{A common subspace from the derivative ranks}
-For cubic $f$, the third difference $T_f(a,b,c)=D_aD_bD_c f(0)$ is trilinear.
-The alternating form $T_f(a,\cdot,\cdot)$ is the polar form of $D_a f$.
-Its rank is even. It vanishes precisely when $D_a f$ is affine. Such
-directions comprise the radical of $T_f$.
+Throughout Section~2, $(W,\langle\cdot,\cdot\rangle)$ denotes a
+finite-dimensional $\F$-vector space of dimension $n$ with a symmetric
+nondegenerate bilinear pairing (not necessarily alternating). We write
+$A^\perp=\{w\in W:\langle w,a\rangle=0\ \forall a\in A\}$, so
+$\dim A+\dim A^\perp=n$ and $(A^\perp)^\perp=A$. A pair of Boolean functions
+$f,g:W\to\F$ are \emph{exact bent duals} (so $n=2m$) if
+$W_f(y):=\sum_{x\in W}(-1)^{f(x)+\langle x,y\rangle}=2^m(-1)^{g(y)}$ for all
+$y\in W$; by Walsh inversion this is symmetric in $f$ and $g$.
 
-The induction treats pairs $(f_i,g_i)$ of restrictions indexed by $i\in V_k$,
-with common third differences on each side. Assume $1-r^2\le2^{-30}$ for $r=\Phi(f,g)$ and
-write $r_i$ for the current correlations. With $\tau=1-2^{-12}$ and uniform
-averages, the invariant is
+For cubic $f:W\to\F$, its third difference $T_f(a,b,c)=D_aD_bD_c f(0)$ is
+symmetric, trilinear, and alternating ($T_f(a,b,b)=0$ since $D_b^2=0$). For
+each $a\in W$, $T_f(a):=T_f(a,\cdot,\cdot)$ is the alternating polar form of
+the quadratic function $D_a f$, so its rank $\rk T_f(a)$ is even. Identifying
+$W^*$ with $W$ via $\langle\cdot,\cdot\rangle$, we write
 \[
-                  \avg_i\max\{\tau,|r_i|\}\ \ge\ |r|.
+ \im T_f(a):=\{u\in W:\exists c\in W,\ \langle u,\cdot\rangle=T_f(a,c,\cdot)\}
+ =(\ker T_f(a))^\perp,
 \]
-Thus some label has $|r_i|\ge |r|$, and at most a fraction $2^{-18}$ have
-$|r_i|<\tau$, since $1-|r|\le 2^{-30}$. Call the others active.
+so $\dim\im T_f(a)=\rk T_f(a)$ and $a\in\ker T_f(a)=(\im T_f(a))^\perp$.
+The radical $\rad(T_f):=\{a\in W:T_f(a)=0\}$ consists of those $a$ for which
+$D_a f$ is affine. We repeatedly use the elementary rank-restriction bound:
+for any bilinear form $B$ on $W$ and subspace $H\le W$,
+\begin{equation}\label{eq:restore}
+ \rk(B)-\rk(B|_H)\le 2\codim_W(H),
+\end{equation}
+since deleting $\codim_W(H)$ rows and columns from a matrix for $B$ drops its
+rank by at most $2\codim_W(H)$.
 
-The main structural lemma gives common paired coordinates for all active
-labels in positive dimension. A nonzero radical gives a split using the
-slopes of affine derivatives. When both radicals vanish, the rank estimate
-rules out rank at least four in every nonzero direction on both sides. A rank-two polar form
-then determines two three-dimensional spaces of directions. Matching Walsh coefficients of derivatives gives a common $p>0$
-and permutations $\pi_i$ of $V_p$ with
+\subtopic{2.1\enspace Exact Walsh duality and derivative-slice duality}
+
+\begin{lemma}[Derivative duality and quadratic Walsh transforms]\label{lem:deriv-dual}
+Let $f,g:W\to\F$ be cubic exact bent duals on $(W,\langle\cdot,\cdot\rangle)$
+with third tensors $T=T_f$ and $U=T_g$.
+\begin{enumerate}
+\item[(a)] For all $a,b\in W$,
+$W_{D_b g}(a)=(-1)^{\langle a,b\rangle}W_{D_a f}(b)$.
+In particular, $\rad(T)=0$ if and only if $\rad(U)=0$.
+\item[(b)] Let $q:W\to\F$ be quadratic with alternating polar form $B$ of
+rank $d=\dim L$, where $L=\im B=(\ker B)^\perp$. Then $\supp(W_q)$ is the
+affine coset $v_0+L=\{b\in W:\langle k,b\rangle=q(k)+q(0)\ \forall k\in\ker B\}$,
+and $|W_q(b)|=2^{n-d/2}$ on $v_0+L$. Moreover, if $u\in L$ satisfies
+$\langle u,\cdot\rangle=B(c,\cdot)$, then
 \[
- \begin{aligned}
- f_i(x,z,w)&=x\cdot\pi_i(z)+f_{i,z}(w),\\
- g_i(\pi_i(z),t,v)&=z\cdot t+g_{i,z}(v).
- \end{aligned}
+ W_q(b+u)=(-1)^{q(c)+q(0)+\langle c,b\rangle}W_q(b).
 \]
-Here $p=3$ when both radicals vanish. Orthogonality gives
-$r_i=\avg_z r_{i,z}$ on active labels. The triangle inequality preserves
-the displayed average bound, since every other label contributes at least
-$\tau$ after taking the maximum.
+Consequently $W_q(v_0+u)=W_q(v_0)(-1)^{Q(u)}$ for a well-defined quadratic
+function $Q:L\to\F$ whose polar form $K(u_1,u_2)=\langle u_1,c_2\rangle=B(c_1,c_2)$
+is nondegenerate and alternating on $L$.
+\end{enumerate}
+\end{lemma}
 
-Each restriction removes $2p$ variables. On returning from the induction,
-the required second differences are affine in $i$ and vanish on the active
-labels. A nonzero affine function has relative weight at least one half,
-so they vanish everywhere. Joining the coordinates gives $n=2m$ and
-$F(x,z)=x\cdot P(z)+h(z)$ for $f$ in these coordinates.
+\begin{proof}
+(a) Using $2^m(-1)^{g(y)}=W_f(y)$ and orthogonality of characters,
+\begin{align*}
+ 2^n W_{D_b g}(a)
+ &=\sum_{y\in W} W_f(y)W_f(y+b)(-1)^{\langle a,y\rangle}
+  =\sum_{x,z\in W}(-1)^{f(x)+f(z)+\langle z,b\rangle}\sum_{y\in W}(-1)^{\langle x+z+a,y\rangle}\\
+ &=2^n\sum_{x\in W}(-1)^{f(x)+f(x+a)+\langle x+a,b\rangle}
+  =2^n(-1)^{\langle a,b\rangle}W_{D_a f}(b).
+\end{align*}
+For $a\ne0$, $W_{D_a f}(0)=W_{D_0 g}(a)=0$, so $D_a f$ is balanced.
+Since $D_a f$ is affine iff $|W_{D_a f}(b)|=2^n$ for some (necessarily
+nonzero) $b$, the identity gives $\rad(T)=0\iff\rad(U)=0$.
 
-\topic{From the common subspace to the theorems}
-Write $G$ for $g$ in the dual coordinates. Summing over
-$x$ gives
+(b) For $k\in\ker B$, $q(x+k)=q(x)+q(k)+q(0)$ is independent of $x$, so
+substituting $x\mapsto x+k$ multiplies $W_q(b)$ by $(-1)^{q(k)+q(0)+\langle k,b\rangle}$.
+Thus $W_q(b)=0$ outside the coset $v_0+L$ defined by
+$\langle k,b\rangle=q(k)+q(0)$ ($\forall k\in\ker B$). For $u\in L$ with
+$\langle u,\cdot\rangle=B(c,\cdot)$, substituting $x\mapsto x+c$ uses
+$B(x,c)=\langle x,u\rangle$ and $\langle c,u\rangle=B(c,c)=0$ to give
+$W_q(b+u)=(-1)^{q(c)+q(0)+\langle c,b\rangle}W_q(b)$. Thus $|W_q|$ is constant
+on $v_0+L$, and Parseval $\sum_b W_q(b)^2=2^{2n}$ yields $|W_q(b)|=2^{n-d/2}$.
+Finally $Q(u):=q(c)+q(0)+\langle c,v_0\rangle$ is invariant under shifting
+$c$ by $k\in\ker B$ because $v_0\in\supp(W_q)$, and its polar form is
+$Q(u_1+u_2)+Q(u_1)+Q(u_2)+Q(0)=B(c_1,c_2)=K(u_1,u_2)$, which is alternating
+and nondegenerate on $L$.
+\end{proof}
+
+\begin{lemma}[Exact derivative-slice duality]\label{lem:slice-dual}
+In the setting of Lemma~\ref{lem:deriv-dual}, fix $a\ne0$ with
+$d:=\rk T(a)>0$, set $L:=\im T(a)$, and choose a complement $W=Y\oplus L$.
+Let $b_0$ be the unique element of $\supp(W_{D_a f})\cap Y$; then $b_0\ne0$
+and $\langle a,b_0\rangle=0$. Write $W_{D_a f}(b_0+u)=\sigma\,2^{n-d/2}(-1)^{Q(u)}$
+($\sigma\in\{\pm1\}$) as in Lemma~\ref{lem:deriv-dual}(b), and define the cubic
+function $F:W\to\F$ by $F(y+u):=g(y+u)+Q(u)$ ($y\in Y$, $u\in L$), which
+retains third tensor $U$. Set $F_y(u):=F(y+u)$. Then for every $y\in Y$ and
+$t\in L$,
 \[
-        r=\avg_{z,t}(-1)^{h(z)+z\cdot t+G(P(z),t)}.
+ W^{(K)}_{F_{y+b_0}}(t):=\sum_{u\in L}(-1)^{F_{y+b_0}(u)+K(u,t)}
+ =\varepsilon(y)\,2^{d/2}(-1)^{F_y(t)},
+ \qquad \varepsilon(y):=\sigma(-1)^{\langle a,y\rangle}.
 \]
-Each coordinate of $P$ is a first difference of $F$ restricted to $x=0$,
-so the exponent has degree at most six. If nonconstant, each value occurs
-on at least $2^{-6}$ of the inputs, giving $|r|\le31/32$. Thus $|r|=1$ under B's hypothesis. Equality in the Walsh bound
-gives $W_f(y)=r\,2^m(-1)^{g(y)}$ by Parseval and Cauchy--Schwarz.
-Walsh inversion gives the reverse identity with the same sign.
+In particular, $\varepsilon(y+b_0)=\varepsilon(y)$, and for every $y\in Y$ the
+pair $(F_y,F_{y+b_0})$ are exact bent duals on $(L,K)$ up to the common sign
+$\varepsilon(y)$.
+\end{lemma}
 
-For A, a missing value $u$ of $P$ would give $W_F(u,0)=0$, contradicting
-bentness. Thus $P$ is a permutation, and $U=L(V_m\times\{0\})$ gives A$'$. In B the common sign
-amounts to adding a constant, so A applies to both functions.
+\begin{proof}
+Since $W_{D_a f}(0)=0$, $0\notin b_0+L$, so $b_0\ne0$. Since $a\in\ker T(a)$
+and $D_a(D_a f)\equiv0$, Lemma~\ref{lem:deriv-dual}(b) gives
+$\langle a,b_0\rangle=0$. For any $w\in W$, taking the Walsh transform of
+$(-1)^{f(x+a)}=(-1)^{f(x)}(-1)^{D_a f(x)}$ yields
+\[
+ 2^m(-1)^{g(w)+\langle a,w\rangle}
+ =2^{-n}\sum_{b\in W}W_f(w+b)W_{D_a f}(b)
+ =2^{m-n}\sum_{u\in L}(-1)^{g(w+b_0+u)}\,\sigma\,2^{n-d/2}(-1)^{Q(u)}.
+\]
+Cancel $2^m$, set $w=y+t$ ($y\in Y$, $t\in L$; note $\langle a,t\rangle=0$
+since $a\in L^\perp$), and substitute $u'=u+t$ using
+$Q(u'+t)=Q(u')+Q(t)+K(u',t)$:
+\[
+ (-1)^{g(y+t)+\langle a,y\rangle}
+ =\sigma\,2^{-d/2}(-1)^{Q(t)}\sum_{u'\in L}(-1)^{F_{y+b_0}(u')+K(u',t)}.
+\]
+Multiplying by $\varepsilon(y)(-1)^{Q(t)}2^{d/2}$ gives the displayed formula.
+\end{proof}
 
-For A$_2$, the identity
-$W_{D_b\dual f}(a)=(-1)^{a\cdot b}W_{D_a f}(b)$ transfers the absence of
-affine derivatives to $\dual f$. Indeed, a Walsh coefficient of magnitude $N$ characterizes an affine
-function, and bent functions have balanced derivatives in all nonzero directions.
-The three-dimensional split preserves
-trivial radicals on restriction. Each step removes six variables, down to zero.
+\subtopic{2.2\enspace Minimum-rank image periods}
+
+We now show that at a minimum positive polar rank $d$, the dual function $g$
+has vanishing second differences along $L=\im T(a)$ and along $\supp(W_{D_a f})$.
+This uses three purely algebraic ingredients on the exact family $(F_y,F_{y+b_0})$.
+
+\begin{lemma}[Exact radical slope rigidity]\label{lem:rad-slopes}
+Let $W=Y\oplus L$ with $\dim L=d$ even, $K$ a nondegenerate alternating form on
+$L$, and $F:W\to\F$ cubic with third tensor $U$ satisfying
+$\rk_W U(w)\ge d$ for all $w\ne0$. Suppose $b_0\in Y$ is such that for every
+$y\in Y$, $(F_y,F_{y+b_0})$ are exact bent duals on $(L,K)$ up to sign. Let
+$R:=\rad(U|_L)$. Then for all $x\in R$, $y\in Y$, and $t\in L$,
+\[
+ D_x F(y+t)=D_x F(y)+K(x,t),
+ \qquad
+ D_x F(y+b_0)=D_x F(y),
+\]
+and hence $U(x,t,w)=0$ for all $x\in R$, $t\in L$, $w\in W$.
+\end{lemma}
+
+\begin{proof}
+For $x\in R$, $D_x F_y$ is affine on $L$, so $D_x F(y+t)=D_x F(y)+K((A+N_y)x,t)$
+where $A:L\to L$ is linear (extending the $y=0$ slope off $R$) and $N_y:L\to L$
+is defined by $K(N_y x,t)=U(y,x,t)$. Thus $N_y$ is linear in $y$, $K$-self-adjoint,
+and $K(N_y x,x)=0$; also $K((A+N_y)x,x)=D_x F(y+x)+D_x F(y)=0$.
+
+By Lemma~\ref{lem:deriv-dual}(a) applied on $(L,K)$ to $(F_y,F_{y+b_0})$ at
+$v=(A+N_y)x$ (using $K(x,v)=0$), we obtain
+$D_v F_{y+b_0}(t)=D_x F_y(0)+K(x,t)$ for all $t\in L$. Hence $A+N_y$ preserves
+$R$, satisfies $(A+N_{y+b_0})(A+N_y)x=x$ on $R$, and satisfies
+$D_{(A+N_y)x}F(y+b_0)=D_x F(y)$. Subtracting the $y=0$ case
+$(A+N_{b_0})Ax=x$ from $(A+N_{y+b_0})(A+N_y)x=x$ gives
+\begin{equation}\label{eq:pencil-rel}
+ N_y A x = A N_y x + N_y^2 x + N_{b_0} N_y x \qquad (x\in R,\ y\in Y).
+\end{equation}
+Replacing $y$ by $s+t$ and adding the $s$ and $t$ cases shows that
+$N_s N_t x = N_t N_s x$ on $R$. Therefore $S_x(s):=N_s^2 x$ is linear in $s\in Y$.
+For any $x\in R$ and $s,t\in Y$, $K$-self-adjointness and~\eqref{eq:pencil-rel}
+yield
+\begin{gather*}
+ K(S_x(s),N_t x)=K(N_s x,N_t N_s x)=0,\\
+ K(S_x(s),Ax)=K(N_s x,N_s Ax)=K(N_s x,(A+N_s+N_{b_0})N_s x)=0.
+\end{gather*}
+
+For $x\in R$, set $M_x(y):=N_y x$ and $r(x):=\dim\im M_x$. Suppose first that
+$M_x\ne0$ for some $x\in R$, and pick $x\in R$ minimizing $r(x)>0$. We claim
+$2r(x)<d$. If $M_{N_t x}=0$ for all $t\in Y$, then
+$K(N_s x,N_t x)=K(x,N_s N_t x)=0$ and $K(N_s x,x)=0$, while $x\notin\im M_x$
+(as $M_x\ne0$); thus $\im M_x\subseteq(\im M_x+\F x)^{\perp_K}$, giving
+$2r(x)+1\le d$. Otherwise some $N_{t_0}x$ has $M_{N_{t_0}x}\ne0$. For every $s$
+with $M_{N_s x}\ne0$, commutativity gives $\ker M_x\subseteq\ker M_{N_s x}$,
+and minimality of $r(x)$ forces equality $\ker M_{N_s x}=\ker M_x$. It follows
+that $\ker S_x=\ker M_x$ (if $S_x(s)=0$ and $M_{N_s x}=0$, then
+$N_s N_{t_0}x=N_{t_0}N_s x=0$, so $s\in\ker M_{N_{t_0}x}=\ker M_x$). Hence
+$\dim\im S_x=r(x)$. Also $Ax\notin\im M_x$ (if $N_s x=Ax$, then
+$(A+N_s)x=0$, contradicting $(A+N_{s+b_0})(A+N_s)x=x$ and $x\ne0$). Since
+$\im S_x\subseteq(\im M_x+\F Ax)^{\perp_K}$, we again get $2r(x)+1\le d$.
+
+Now suppose $(A+N_{y_0})x=v\ne x$ for some $x\in R$ and $y_0\in Y$.
+Set $H':=\ker M_x\oplus L\le W$, which has codimension $r(x)$ in $W$. For all
+$y\in y_0+\ker M_x$ and $t\in L$, we have $(A+N_y)x=v$, so
+$D_x F(y+t)+D_v F(y+b_0+t)=K(x+v,t)$ is linear in $(y,t)$. Differentiating
+twice along $H'$ kills the right-hand side and gives $U(x+v)|_{H'}=0$.
+By~\eqref{eq:restore}, $d\le\rk_W U(x+v)\le 2\codim_W(H')=2r(x)$. Thus no
+element with $r(x)=0$ can satisfy $Ax\ne x$ (as $d>0$), and no minimizer $u$
+of $r(u)>0$ can satisfy $(A+N_{y_0})u\ne u$ (contradicting $2r(u)<d$). Hence if
+$M_x\ne0$ for some $x\in R$, a minimizer $u$ of $r(u)>0$ satisfies
+$(A+N_y)u=u$ for all $y\in Y$, whence $N_y u=0$, a contradiction. Therefore
+$M_x=0$ and $Ax=x$ for all $x\in R$. Finally, $D_t D_x F(y+s)=K(x,t)$ is
+constant on $W$, so $U(x,t,w)=0$ for all $x\in R,t\in L,w\in W$.
+\end{proof}
+
+Now decompose $L$ by picking a maximal $K$-isotropic subspace $X\subseteq R$
+of dimension $k$. Choosing a symplectic complement $Z$ to $X$ in $(L,K)$ (so
+$K(Z,Z)=0$, $K$ pairs $X$ and $Z$ nondegenerately, and $E:=(X\oplus Z)^{\perp_K}$
+has even dimension $e=d-2k$ with $K|_E$ nondegenerate), we have
+$W=Y\oplus Z\oplus E\oplus X$. Since $X\subseteq R$ is $K$-isotropic,
+Lemma~\ref{lem:rad-slopes} shows that $x\mapsto D_x F(y,0,0,0)$ is linear on
+$X$, so there is a unique quadratic map $\ell:Y\to Z$ with
+\begin{equation}\label{eq:box-form}
+ F(y,z,v,x)=K(x,z+\ell(y))+F(y,z,v,0)
+ \qquad (y\in Y,\ z\in Z,\ v\in E,\ x\in X).
+\end{equation}
+Note that for any $\beta\in Z^*$, letting $x_\beta\in X$ satisfy
+$K(x_\beta,\cdot)=\beta$, the polar form of $(y,z,v,x)\mapsto\beta(\ell(y))$
+on $W$ is precisely $U(x_\beta)$. Substituting~\eqref{eq:box-form} into
+Lemma~\ref{lem:slice-dual} and summing over $x'\in X$ forces $z'=z+\ell(y+b_0)$
+and multiplies by $2^k$. Comparing the $x$-terms yields $\ell(y+b_0)=\ell(y)$
+for all $y\in Y$, and canceling $2^k(-1)^{K(x,z+\ell(y))}$ (noting $K(Z,Z)=0$)
+shows that with $\Lambda:=Y\times Z$, $F_\lambda(v):=F(\lambda,v,0)$, and the
+involutive shear $\tau(y,z):=(y+b_0,z+\ell(y))$,
+\begin{equation}\label{eq:sheared-dual}
+ W^{(K|_E)}_{F_{\tau(\lambda)}}(v)=\varepsilon(y)\,2^{e/2}(-1)^{F_\lambda(v)}
+ \qquad (\forall \lambda=(y,z)\in\Lambda,\ v\in E).
+\end{equation}
+We lift $\tau$ to the involution $\Sigma(y,z,v,x):=(y+b_0,z+\ell(y),v,x)$ on $W$.
+
+\begin{lemma}[Exact shear polar comparison and vanishing residual radical]\label{lem:shear-rad}
+In the setting of~\eqref{eq:box-form}--\eqref{eq:sheared-dual}:
+\begin{enumerate}
+\item[(a)] Let $H\le W$ be a subspace containing $Z$ such that
+$\rk(U(x_\beta)|_H)>2k$ for every $\beta\in Z^*\setminus\{0\}$. Fix $p\in W$
+and set $\ell_0(s):=\ell(p+s)+\ell(p)\in Z$ (for $s\in H$). If quadratic maps
+$q,q':H\to\F$ with polar forms $C,C'$ satisfy $q(s)=q'(s+\ell_0(s))$ for all
+$s\in H$, then $C'|_{Z\times Z}=0$ and $C+C'=U(x_\beta)|_H$ for some
+$\beta\in Z^*$.
+\item[(b)] If $e=\dim E>0$, then $\rad(U|_E)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Note that $\ell_0(s+z_0)=\ell_0(s)$ for all $z_0\in Z$, and the polar form
+of $\beta\circ\ell_0$ on $H$ is $U(x_\beta)|_H$. Replacing $s$ by $s+z_0$
+($z_0\in Z$) in $q(s)=q'(s+\ell_0(s))$ and adding gives
+$C'(\ell_0(s),z_0)=C(s,z_0)+C'(s,z_0)+q(z_0)+q'(z_0)$, which is affine in $s\in H$.
+Thus the polar form of $s\mapsto C'(\ell_0(s),z_0)$ vanishes on $H$; by the
+rank hypothesis, $C'(z,z_0)=0$ for all $z,z_0\in Z$. Hence $l(z):=q'(z)$ is
+linear on $Z$, and expanding $q'(s+\ell_0(s))$ gives
+$q(s)+q'(s)=(l+M(s))(\ell_0(s))$ where $M:H\to Z^*$ is the linear map
+$M(s)(z)=C'(s,z)$. Let $K_M:=\ker M\le H$ (codimension $\le k$ in $H$). For
+$x,y\in K_M$ and any $a\in H$, taking the second difference of
+$q(s)+q'(s)=(l+M(a))(\ell_0(s))$ on $a+K_M$ gives
+$C(x,y)+C'(x,y)=(l+M(a))(D_xD_y\ell_0(0))$. Comparing $a$ with $0$ yields
+$U(x_{M(a)})|_{K_M}=0$, so $\rk(U(x_{M(a)})|_H)\le 2\codim_H(K_M)\le 2k$
+by~\eqref{eq:restore}. The rank hypothesis forces $M(a)=0$ for all $a\in H$,
+so $q(s)+q'(s)=l(\ell_0(s))$ on $H$, and taking polar forms gives
+$C+C'=U(x_l)|_H$.
+
+(b) Let $R_E:=\rad(U|_E)$. For $x\in R_E$ and $w=(y,z,v,x')\in W$, since
+$U(X,E,W)=0$ and $x\in R_E$, the derivative $D_x F(w+t)$ ($t\in E$) equals
+$D_x F(w)+K((A+N_w)x,t)$ where $K(N_w x,t)=U(w,x,t)$ depends only on
+$\lambda=(y,z)$. Exact derivative duality for~\eqref{eq:sheared-dual} gives
+$(A+N_w)x\in R_E$, $(A+N_{\Sigma(w)})(A+N_w)x=x$, and
+\begin{equation}\label{eq:shear-sign}
+ D_x F(w)+K((A+N_w)x+x,v)=D_{(A+N_w)x}F(\Sigma(w)) \qquad (\forall w\in W).
+\end{equation}
+For any $x\in R_E$ and $z_0\in Z$, differencing
+$(A+N_{\Sigma(w)})(A+N_w)x=x$ along $z_0$ (using $\Sigma(w+z_0)=\Sigma(w)+z_0$)
+and setting $v_0:=N_{z_0}x$ shows that $w\mapsto N_{\ell(y)}v_0$ is affine in
+$w\in W$. Pairing with any $u\in E$ shows that $\beta(\ell(y))$ is affine for
+$\beta(z):=U(z,v_0,u)$, so $U(x_\beta)=0$ on $W$, forcing $\beta=0$ since
+$\rk_W U(w)\ge d>0$ for $w\ne0$. Thus $N_{z_1}N_{z_0}x=0$ for all
+$z_0,z_1\in Z$. Therefore $K_0:=\{x\in R_E:N_z x=0\ \forall z\in Z\}$ is
+nonzero whenever $R_E\ne0$.
+
+On $K_0$, $N_{\Sigma(w)}x=N_{w+b_0}x$, so $A+N_w$ satisfies the un-sheared
+identity $(A+N_{w+b_0})(A+N_w)x=x$. As in Lemma~\ref{lem:rad-slopes}, if any
+$x\in K_0$ has $(A+N_{w_0})x=v_1\ne x$, then choosing $x\in K_0$ minimizing
+$r(x):=\dim\im(w\mapsto N_w x)$ gives $2r(x)<e$ (or $r(x)=0$). Set
+$H:=\ker(w\mapsto N_w x)\le W$; then $Z\subseteq H$, $\codim_W(H)=r(x)$, and
+for every $\beta\in Z^*\setminus\{0\}$,~\eqref{eq:restore} gives
+$\rk(U(x_\beta)|_H)\ge d-2r(x)=e+2k-2r(x)>2k$. On the coset $w_0+H$,
+\eqref{eq:shear-sign} has the form $D_x F(w)+\varphi(w)=D_{v_1}F(\Sigma(w))$
+with $\varphi$ linear, so part~(a) gives
+$U(x+v_1+x_\beta)|_H=0$ for some $\beta\in Z^*$. By~\eqref{eq:restore},
+$\rk_W U(x+v_1+x_\beta)\le 2r(x)<e\le d$, forcing $x+v_1+x_\beta=0$, hence
+$x=v_1$ (as $E\cap X=0$), a contradiction. Thus $(A+N_w)x=x$ for all
+$x\in K_0$ and $w\in W$. Applying part~(a) to~\eqref{eq:shear-sign} on $H=W$
+then yields $U(x,z_1,z_2)=0$ for all $z_1,z_2\in Z$. Since $x\in K_0$ also
+kills $U(x,E,E)$, $U(x,E,Z)$, and $U(x,X,W)$, we have $x\in R\cap E$, so
+$X\oplus\F x\subseteq R$ is $K$-isotropic, contradicting maximality of $X$
+unless $K_0=0$. Hence $R_E=0$.
+\end{proof}
+
+\begin{lemma}[Exact positive-width exclusion]\label{lem:pos-excl}
+In the setting of~\eqref{eq:box-form}--\eqref{eq:sheared-dual}, assume
+$e=\dim E>0$ is even and $\rad(U|_E)=0$. Let
+$g_0:=\min_{u\in E\setminus\{0\}}\rk_E(U|_E(u))\ge2$. Then $2e\le 3g_0$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $3g_0<2e$. Set
+$M:=\{u\in E\setminus\{0\}:\rk_E(U|_E(u))=g_0\}$ and
+$D(u):=\{x\in E:U(u,x,\cdot)=0\text{ on }W\}\subseteq K_u:=\ker(U|_E(u))$.
+
+\emph{Step 1: $|M|\le\frac{2}{3}|E|$.}
+For any $t=x+y$ in $E$, $K_t+K_y$ is $U|_E(t)$-orthogonal to $K_t+K_x$ (as
+$U(t,s,q)=U(x,s,q)+U(y,s,q)=0$ for $s\in K_x,q\in K_y$), giving the triple-rank
+inequality
+\begin{equation}\label{eq:triple-rank}
+ \rk_E(U|_E(t))+2\dim K_t+\dim K_x+\dim K_y
+ \le 2e+\dim(K_t\cap K_x)+\dim(K_t\cap K_y).
+\end{equation}
+Also, for any $A\subseteq E$ and $s\in E$ with $\dim K_c\le k_0:=e-g_0$ for all
+$c\ne0$, symmetry ($c\in K_w\iff w\in K_c$) gives the double count
+\begin{equation}\label{eq:double-count}
+ \sum_{w\in A}|K_s\cap K_w|=\sum_{c\in K_s}|\{w\in A:w\in K_c\}|
+ \le |A|+|K_s|\cdot 2^{k_0}.
+\end{equation}
+If $g_0=2$, pick $s\in M$. Not all nonzero $t\in E$ have rank $2$: otherwise
+every $x\in E$ has $\dim(K_s\cap K_x)\ge e-3$ by~\eqref{eq:triple-rank} at
+$s=x+(x+s)$ (since $K_s\cap K_{x+s}=K_s\cap K_x$), with strict inequality at
+$x=s$, so summing $2^{\dim(K_s\cap K_x)}$ over $x\in E$ contradicts~\eqref{eq:double-count}
+($|E|2^{e-3}<|E|+2^{2e-4}$ fails since $e\ge4$). Fix $t\in E$ of rank $\ge4$.
+If $x\in M\cap(t+M)$, write $x=t+y$ with $y\in M$; then $\rk_E(U|_E(x)+U|_E(y))\ge4$
+forces $\im(U|_E(x))\cap\im(U|_E(y))=0$, and $U|_E(t)(t)=0$ forces
+$U|_E(x)(t)=U|_E(y)(t)=0$, so $x\in K_t$. Thus $|M\cap(t+M)|\le|K_t|\le|E|/4$,
+so $2|M|\le|E|+|M\cap(t+M)|\le\frac{5}{4}|E|$, giving $|M|\le\frac{5}{8}|E|\le\frac{2}{3}|E|$.
+If $g_0\ge4$, fix $s\in M$ and put $A:=M\cap(s+M)$. For $x=s+y\in A$,
+\eqref{eq:triple-rank} at $s=x+y$ gives $\dim(K_s\cap K_x)\ge j:=k_0-g_0/2$.
+Since $3g_0<2e$ and $e$ is even, either $j\ge2$ and $2+2k_0\le e+j$, or $j\ge1$
+and $3+2k_0\le e+j$. In both cases~\eqref{eq:double-count} on $A$ yields
+$|A|\cdot 2^j\le|A|+2^{2k_0}$, whence $3|A|\le|E|$, and therefore
+$2|M|=|M\cup(s+M)|+|A|\le|E|+\frac{1}{3}|E|=\frac{4}{3}|E|$, so $|M|\le\frac{2}{3}|E|$.
+
+\emph{Step 2: Some $u\in E\setminus\{0\}$ has $2\dim D(u)\ge e$.}
+For each $u\in E$, let $S(u):=\bigcup_{\lambda\in\Lambda}\supp(W^{(K)}_{D_u F_\lambda})$.
+Because $U(u,X,W)=0$, as $\lambda$ ranges over $\Lambda$ the linear functionals
+$t\mapsto D_t D_u F(\lambda)=D_t D_u F(0)+U(u,t,\lambda)$ on $K_u$ range over
+the affine translate of $\{t\mapsto U(u,t,\lambda)\}=D(u)^\perp/K_u^\perp$;
+thus $S(u)$ is an affine coset of $D(u)^{\perp_K}$ of size $|E|/|D(u)|$.
+For any $u\in M$ and $v\in S(u)$, some $\lambda$ has $|W^{(K)}_{D_u F_\lambda}(v)|=2^{e-g_0/2}$;
+by exact derivative duality~\eqref{eq:sheared-dual}, $|W^{(K)}_{D_v F_{\tau(\lambda)}}(u)|=2^{e-g_0/2}$,
+so $v\in M$. Hence $S(u)\subseteq M$ for all $u\in M$.
+If $2\dim D(u)<e$ (i.e.\ $\dim D(u)\le e/2-1$) for all $u\ne0$, set
+$L(v):=\sum_{u\in M}\mathbf 1_{v\in S(u)}/|S(u)|$. Then $\sum_{v\in M}L(v)=|M|$,
+so Cauchy--Schwarz gives
+\[
+ |M|\le\sum_{v\in E}L(v)^2=\sum_{u,w\in M}\frac{|S(u)\cap S(w)|}{|S(u)||S(w)|}
+ \le\sum_{u,w\in M}\frac{|D(u)\cap D(w)|}{|E|}.
+\]
+The double count~\eqref{eq:double-count} for $D$ (using $c\in D(w)\iff w\in D(c)$)
+bounds the inner sum over $w\in M$ by $|M|/|E|+|D(u)|\cdot 2^{e/2-1}/|E|\le\frac{2}{3}+\frac{1}{4}=\frac{11}{12}$,
+giving $|M|\le\frac{11}{12}|M|$, a contradiction.
+
+\emph{Step 3: Exact fiber comparison and boundary contradiction.}
+Choose $u\in E\setminus\{0\}$ maximizing $\dim D(u)$, so $\dim D(u)\ge e/2$.
+Set $m:=e-\dim D(u)\le e/2$ and $r:=\rk_E(U|_E(u))\ge2$; note $r\le m$ since
+$D(u)\subseteq K_u$. For any $s\in E$, define the fiber subspace
+$H_s:=\{w\in W:U(s,w,K_s)=0\}$. Since $\{t\in K_s:U(s,W,t)=0\}=D(s)$,
+we have $\codim_W(H_s)=\dim K_s-\dim D(s)=m_s-r_s$ (where $m_s:=e-\dim D(s)$
+and $r_s:=\rk_E(U|_E(s))$). On $H_s$, pick a linear map $p_s:H_s\to E$ with
+$U(s,w+p_s(w),E)=0$ for all $w\in H_s$, and set $L_s(w):=w+p_s(w)$. Then
+\[
+ U(s)|_{H_s}=C_s+P_s, \qquad C_s(w_1,w_2):=U(s,L_s(w_1),L_s(w_2)),\quad
+ P_s(w_1,w_2):=U(s,p_s(w_1),p_s(w_2)),
+\]
+with $\rk(P_s)=r_s$. Moreover, for any $t\in S(s)$, the function
+$A_{s,t}(w):=2^{-e}W^{(K)}_{D_s F_{\pi(w)}}(t)$ on $W$ ($\pi(y,z,v,x)=(y,z)$)
+is supported on a single coset $w_0+H_s$, has magnitude $2^{-r_s/2}$ there, and
+satisfies $A_{s,t}(w_0+w')=(-1)^{q_{s,t}(w')}A_{s,t}(w_0)$ ($w'\in H_s$) for
+a quadratic $q_{s,t}$ with polar form $C_s$ (substituting $v\mapsto v+p_s(w')$
+in the Walsh sum).
+
+Now fix any $v\in S(u)=p_0+Q$ (where $Q:=D(u)^{\perp_K}$, $\dim Q=m$). By
+exact derivative duality~\eqref{eq:sheared-dual},
+$A_{u,v}(w)=(-1)^{K(u,v)}A_{v,u}(\Sigma(w))$ for all $w\in W$. Equal nonzero
+magnitudes give $r_v=r$, and equal support sizes give $\dim H_v=\dim H_u$,
+hence $m_v=m$. Fix $w_0\in\supp(A_{u,v})$ and set $\ell_0(s):=\ell(w_0+s)+\ell(w_0)$.
+Then $s+\ell_0(s)\in H_v$ for all $s\in H_u$. Since
+$\codim_W(H_u)=m-r$,~\eqref{eq:restore} gives for every $\beta\in Z^*\setminus\{0\}$:
+\[
+ \rk(U(x_\beta)|_{H_u})\ge d-2(m-r)=(e-2m)+2k+2r>2k.
+\]
+For any $\varphi\in H_v^\perp$, taking second differences of
+$\varphi(s+\ell_0(s))=0$ on $H_u$ gives $U(x_{\varphi|_Z})|_{H_u}=0$, forcing
+$\varphi|_Z=0$. Thus $Z\subseteq H_v$, whence $s\in H_v$ for all $s\in H_u$,
+so $H_v=H_u=:H$ and $Z\subseteq H$. Lemma~\ref{lem:shear-rad}(a) applied to
+$q_{u,v}(s)=q_{v,u}(s+\ell_0(s))$ on $H$ now gives $\beta(v)\in Z^*$ with
+$C_u+C_v=U(x_{\beta(v)})|_H$, and therefore
+\[
+ U(v+x_{\beta(v)})|_H=C_u+P_v \qquad (\forall v\in p_0+Q,\ \rk P_v=r).
+\]
+For any $v\in p_0+Q$ and $s\in Q\setminus\{0\}$, adding the equations at $v$
+and $v+s$ cancels $C_u$:
+\begin{equation}\label{eq:squeeze}
+ U(s+x_{\beta(v)}+x_{\beta(v+s)})|_H=P_v+P_{v+s}.
+\end{equation}
+Since $s\ne0$ and $E\cap X=0$, the direction on the left is nonzero, so
+by~\eqref{eq:restore} its rank on $H$ is at least $d-2(m-r)=(e-2m)+2k+2r$,
+while the right-hand side has rank at most $2r$. Since $2m\le e$, equality
+forces $k=0$ (so $x_\beta=0$) and $e=2m$. Now $U(s)|_H=P_v+P_{v+s}$ has exact
+rank $2r$ for all $v\in p_0+Q$ and $s\in Q\setminus\{0\}$, so
+$\im(P_v)\cap\im(P_w)=0$ for all distinct $v,w\in p_0+Q$, and
+$\im(U(s)|_H)=\im(P_v)\oplus\im(P_{v+s})$. For any $s,t\in Q\setminus\{0\}$,
+both $\im(P_{p_0})$ and $\im(P_{p_0+s})$ lie in $\im(U(t)|_H)$ (via the pairs
+$(p_0,p_0+t)$ and $(p_0+s,p_0+s+t)$), so all $2^m$ pairwise-disjoint
+$r$-dimensional subspaces $\im(P_v)$ lie inside the single $2r$-dimensional
+space $\im(U(t)|_H)$. Counting nonzero vectors yields
+$2^m(2^r-1)\le 2^{2r}-1=(2^r+1)(2^r-1)$, forcing $m\le r$ (as $r\ge2$).
+Since $r\le m$, we get $r=m$ and hence $H=W$.
+
+Thus $U(s)=P_v+P_{v+s}$ on $W$ for all $v\in p_0+Q$ and $s\in Q\setminus\{0\}$.
+Since $U(s)(s)=0$ and $\im(P_v)\cap\im(P_{v+s})=0$, we get $P_v(s)=0$ for all
+$v\in p_0+Q$ and $s\in Q$, whence $U(s)(t)=P_{p_0}(t)+P_{p_0+s}(t)=0$ for all
+$s,t\in Q$. Thus $Q\subseteq D(s)$ for every $s\in Q\setminus\{0\}$. Since
+$\dim Q=m=e/2$, each $s\in Q\setminus\{0\}$ also maximizes $\dim D(s)$, so
+repeating the squeeze at $s$ gives $\rk_E(U|_E(s))=m$, hence $K_s=Q$ for every
+$s\in Q\setminus\{0\}$. Finally pick $t\in E\setminus Q$. The linear map
+$s\mapsto U|_E(s,t,\cdot)$ on $Q$ is injective (if $U|_E(s,t,\cdot)=0$ for
+$s\ne0$, then $t\in K_s=Q$) and its image annihilates $Q\oplus\F t$
+(as $U|_E(s,t,Q)=0$ and $U|_E(s,t,t)=0$). Thus
+$m\le\dim(Q\oplus\F t)^\perp=2m-(m+1)=m-1$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Half-width bound and minimum-rank image periods]\label{prop:min-periods}
+Let $f,g:W\to\F$ be cubic exact bent duals on $(W,\langle\cdot,\cdot\rangle)$
+with third tensors $T,U$. Let $a\ne0$ satisfy $d:=\rk T(a)>0$ and
+$\rk U(w)\ge d$ for all $w\ne0$. Put $L:=\im T(a)$. Then:
+\begin{enumerate}
+\item[(a)] $2d\le\dim W$.
+\item[(b)] $D_t D_x g\equiv0$ and $D_v D_x g\equiv0$ for all $x,t\in L$ and
+all $v\in\supp(W_{D_a f})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Induct strongly on $\dim W$. Suppose $2d>\dim W$. Form the exact slices
+$(F_y,F_{y+b_0})$ on $(L,K)$ of Lemma~\ref{lem:slice-dual}; note
+$d=\dim L<\dim W$ since $a\in\ker T(a)$ is nonzero. If $x\in\rad(U|_L)$ were
+nonzero, Lemma~\ref{lem:rad-slopes} would give $L\subseteq\ker U(x)$, forcing
+$\rk_W U(x)\le\dim W-d<d$, a contradiction. Thus $\rad(U|_L)=0$. Let
+$g_0:=\min_{u\in L\setminus\{0\}}\rk_L(U|_L(u))\ge2$. Lemma~\ref{lem:pos-excl}
+(with $k=0$, $E=L$) gives $2d\le 3g_0$, so $2g_0>d$. Applying the induction
+hypothesis to the single exact bent dual pair $(F_0,F_{b_0})$ on $(L,K)$ at a
+direction $u\in L\setminus\{0\}$ of rank $g_0$ gives $2g_0\le d$, a contradiction.
+
+(b) Decompose $L=Z\oplus E\oplus X$ as in~\eqref{eq:box-form}--\eqref{eq:sheared-dual}
+using a maximal $K$-isotropic $X\subseteq\rad(U|_L)$. If $e=\dim E>0$, then
+$\rad(U|_E)=0$ by Lemma~\ref{lem:shear-rad}(b); letting
+$g_0=\min_{u\in E\setminus\{0\}}\rk_E(U|_E(u))\ge2$, part~(a) applied to a
+single exact slice $(F_\lambda,F_{\tau(\lambda)})$ on $(E,K|_E)$ yields
+$2g_0\le e$, hence $3g_0<2e$, contradicting Lemma~\ref{lem:pos-excl}.
+Therefore $e=0$, and~\eqref{eq:sheared-dual} reduces to
+$F(y,z,0)+F(y+b_0,z+\ell(y),0)+\langle a,y\rangle=\text{const}$ on $Y\times Z$.
+For any $s,t\in Z$, differencing this identity in $(0,s)$ and $(0,t)$ kills
+$\langle a,y\rangle$ (and commutes with $(y,z)\mapsto(y+b_0,z+\ell(y))$) to
+give $U(s,t,b_0+\ell(y))=0$ for all $y\in Y$. Setting $\beta(u):=U(s,t,u)$ on
+$Z$, $\beta\circ\ell$ is constant on $Y$, so $U(x_\beta)=0$ on $W$, forcing
+$x_\beta=0$, hence $U(s,t,u)=0$ for all $s,t,u\in Z$. Together with
+$U(X,L,W)=0$, this gives $U|_L=0$, i.e.\ $\rad(U|_L)=L$. Lemma~\ref{lem:rad-slopes}
+now gives $D_x F(y+t)=D_x F(y)+K(x,t)$ and $D_x F(y+b_0)=D_x F(y)$ for all
+$x,t\in L$ and $y\in Y$. Since $F(y+t)=g(y+t)+Q(t)$ with $D_x Q(t)=Q(x)+K(x,t)$,
+the $K(x,t)$ terms cancel, yielding $D_x g(w+t)=D_x g(w)$ and
+$D_x g(w+b_0)=D_x g(w)$ for all $w\in W$, $x,t\in L$. Since
+$\supp(W_{D_a f})=b_0+L$, both assertions follow.
+\end{proof}
+
+\subtopic{2.3\enspace Removable permutation block and rank-two cutoff}
+
+Now suppose $f,g:W\to\F$ are cubic exact bent duals with $\rad(T)=\rad(U)=0$,
+and let $d:=\min\bigl(\min_{u\ne0}\rk T(u),\min_{v\ne0}\rk U(v)\bigr)\ge2$,
+attained (swapping $f,g$ if needed) at $a\ne0$ with $\rk T(a)=d$. Put
+$L:=\im T(a)$ and $S:=\supp(W_{D_a f})=b_0+L$. By Lemma~\ref{lem:deriv-dual}(a),
+every $v\in S$ is nonzero and satisfies $\rk U(v)=d$. Define the \emph{hull}
+\[
+ H:=\Span_{\F}\bigcup_{v\in S}\im U(v).
+\]
+
+\begin{proposition}[Removable quadratic permutation block]\label{prop:block}
+There exist subspaces $H,P,Z,X\le W$ with $H\subseteq P$, $W=Z\oplus P$,
+$W=X\oplus H^\perp$, $\dim Z=\dim X=\dim H=\dim P^\perp$, and a quadratic
+bijection $\pi:Z\to X$ with quadratic inverse $\pi^{-1}:X\to Z$ such that:
+\begin{enumerate}
+\item[(a)] $D_b f(z+p)=\langle b,\pi(z)\rangle$ for all $z\in Z,p\in P,b\in H$,
+and $D_c g(t+q)=\langle c,\pi^{-1}(t)\rangle$ for all $t\in X,q\in H^\perp,c\in P^\perp$.
+\item[(b)] Every nonzero scalar component of $\pi$ and $\pi^{-1}$ has polar
+rank at least $d$.
+\item[(c)] Letting $2s:=\min_{u\in L\setminus\{0\}}\rk U(u)$, we have
+$d\le 2s<2d$ and $2s<\dim H\le d+s<2d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We establish the dimension bounds, show $D_x D_y f\equiv0$ on $H$, and extract
+the period space $P$.
+
+\emph{Step 1: Bounds on $s$ and $\dim H$.}
+First note a general consequence of Lemma~\ref{lem:slice-dual} and
+Proposition~\ref{prop:min-periods}(b). Since $D_i D_j g\equiv0$ on $L$, for
+each $y\in W$ the map $i\mapsto D_i g(y)$ is linear on $L$, so
+$D_i g(y)=\langle i,t\rangle$ for some $t\in W$. For any $v\in S$ and every
+$w\in S$, we have $w+v\in L$, hence
+$D_w g(y)=D_v g(y)+D_{w+v}g(y)=D_v g(y)+\langle v,t\rangle+\langle w,t\rangle$.
+Substituting this into the convolution identity
+$(-1)^{\langle a,y\rangle}=2^{-n}\sum_{w\in S}W_{D_a f}(w)(-1)^{D_w g(y)}$ of
+Lemma~\ref{lem:slice-dual} and applying Walsh inversion yields the exact
+\emph{slope-sign identity}
+\begin{equation}\label{eq:slope-sign}
+ D_v g(y)+\langle v,t\rangle=\langle a,y\rangle+D_a f(t)
+ \qquad (v\in S,\ \text{whenever }D_i g(y)=\langle i,t\rangle\ \forall i\in L).
+\end{equation}
+
+Now take any $u\in L\setminus\{0\}$ and $v\in S$, and put $w:=u+v\in S$. By
+Proposition~\ref{prop:min-periods}(b), $D_u g(y)=D_v g(y)+D_w g(y)$ for all
+$y\in W$, so $\supp(W_{D_u g})\subseteq\supp(W_{D_v g})+\supp(W_{D_w g})$.
+Since $a\in\supp(W_{D_v g})\cap\supp(W_{D_w g})$, every $z\in\supp(W_{D_u g})$
+lies in $\im U(v)+\im U(w)\subseteq H$. Because $D_u g$ is balanced
+($0\notin\supp(W_{D_u g})$), the span of $\supp(W_{D_u g})$ has dimension
+$\rk U(u)+1$, so $\rk U(u)<\dim(\im U(v)+\im U(w))$. On the other hand, letting
+$K:=\ker U(v)\cap\ker U(w)$ and $Z_0:=\ker U(u)$, the linear map
+$x\mapsto U(v)x=U(w)x$ on $Z_0$ has kernel $Z_0\cap K$ and image in
+$\im U(v)\cap\im U(w)$, while $(\im U(v)+\im U(w))^\perp=K$; summing dimensions
+gives $2\dim(\im U(v)+\im U(w))\le\rk U(v)+\rk U(w)+\rk U(u)=2d+\rk U(u)$.
+Hence $\rk U(u)<2d$, so $d\le 2s<2d$.
+
+Next we prove a covering claim: if $F\le H$ satisfies
+$\dim(F+\im U(v))\le\dim F+s$ for all $v\in S$, then $F+\im U(v)=H$ for some
+$v\in S$. Indeed, suppose $F+\im U(v)\subsetneq H$ for all $v\in S$, and count
+pairs $(x,v)\in(F^\perp\setminus H^\perp)\times S$ with $U(v)x=0$:
+\begin{itemize}
+\item For each $v\in S$, the set of $x\in F^\perp\setminus H^\perp$ with
+$U(v)x=0$ is $(F+\im U(v))^\perp\setminus H^\perp$, of size
+$2^{n-\dim(F+\im U(v))}-2^{n-\dim H}\ge 2^{n-\dim(F+\im U(v))-1}
+\ge 2^{-(s+1)}\cdot 2^{n-\dim F}>2^{-(s+1)}|F^\perp\setminus H^\perp|$.
+\item Conversely, fix $x\in F^\perp\setminus H^\perp$; then $U(v_1)x\ne0$ for
+some $v_1\in S$. We claim $|\{v\in S:U(v)x=0\}|\le 2^{-(s+1)}|S|$. Suppose
+$v_0\in S$ satisfies $U(v_0)x=0$, and put $K_x:=\{t\in W:U(x,t,L)=0\}$ and
+$j:=\codim_W(K_x)=\dim\{t\mapsto U(x,t,\cdot)|_L\}$. Some $w\in W$ and
+$i_0\in L$ must have $D_{i_0}g(w+x)\ne D_{i_0}g(w)$: otherwise taking $r=0$ in
+\eqref{eq:slope-sign} at $y$ and $y+x$ would make $D_{v_1}g(y+x)+D_{v_1}g(y)$
+constant in $y$, contradicting $U(v_1)x\ne0$. Choose $r\in W$ with
+$D_i g(w+x)+D_i g(w)=\langle i,r\rangle$ for all $i\in L$; then
+$u:=T(a)r\in L$ is nonzero (else $r\in L^\perp$). Comparing~\eqref{eq:slope-sign}
+at $(y,t)$ and $(y+x,t+r)$ for $v=v_0$ gives
+$D_u g(y)=D_{v_0}g(y+x)+D_{v_0}g(y)+\langle v_0,r\rangle+\langle a,x\rangle+D_a f(r)+D_a f(0)$
+whenever $D_i g(y+x)+D_i g(y)=\langle i,r\rangle$ on $L$. Since shifting $y=w$
+by any $t\in K_x$ preserves $D_i g(w+x)+D_i g(w)$, differencing along
+$t\in K_x$ yields $D_u g(w+t)+D_u g(w)=U(v_0,x,t)=0$ for all $t\in K_x$.
+Because $D_u g$ is balanced, $K_x$ cannot contain $\ker U(u)$ (else
+$0\in\supp(W_{D_u g})$), so $K_x+\ker U(u)$ is strictly larger than $K_x$ and
+$U(u)$-isotropic; by~\eqref{eq:restore}, $2s\le\rk U(u)<2j$, whence
+$j\ge s+1$. For every $v\in S$ with $U(v)x=0$, $v+v_0$ lies in
+$L\cap\ker U(x)$, which is the annihilator in $L$ of $\{t\mapsto U(x,t,\cdot)|_L\}$
+and hence has codimension $j\ge s+1$ in $L$. This proves the column bound.
+\end{itemize}
+Comparing row and column sums yields a contradiction, establishing the covering
+claim. Taking $F:=\Span(\supp(W_{D_u g}))\le H$ for a minimizer $u\in L\setminus\{0\}$
+of $\rk U(u)=2s$ gives $\dim F>2s$ and
+$F+\im U(v)\subseteq\im U(v)+\im U(u+v)$ of dimension $\le d+s$, so
+$2s<\dim H\le d+s<2d$.
+
+\emph{Step 2: $D_x D_y f\equiv0$ on $H$.}
+Let $B$ be any symmetric bilinear form on $H$ vanishing on every $\im U(v)$
+($v\in S$). Put $F:=\ker B\le H$. Then $B$ vanishes on $F+\im U(v)$, so
+by~\eqref{eq:restore} on $H$, $\rk B+2\dim(F+\im U(v))\le 2\dim H$. Since
+$\rk B=\dim H-\dim F$ and $\dim H\le d+s$ while $\dim(F+\im U(v))\ge d$, we
+get $\dim(F+\im U(v))\le\dim F+s$ for all $v\in S$. By the covering claim,
+$F+\im U(v)=H$ for some $v\in S$, forcing $B=0$.
+Applying Proposition~\ref{prop:min-periods}(b) to each $v\in S$ (with roles of
+$f,g$ swapped) shows that $D_x D_y f\equiv0$ on $\im U(v)$ for every $v\in S$;
+hence for every $t\in W$, $T(t)|_H$ vanishes on each $\im U(v)$, so $T(t)|_H=0$.
+Then $(x,y)\mapsto D_x D_y f(w)$ is symmetric bilinear on $H$ and vanishes on
+each $\im U(v)$, so it vanishes identically on $H$.
+
+\emph{Step 3: Labels, periods, and the inverse law.}
+Pick a complement $W=X\oplus H^\perp$ ($\dim X=\dim H$). By Step~2, for each
+$w\in W$ the map $b\mapsto D_b f(w)$ is linear on $H$, so there is a unique
+$\ell(w)\in X$ with $D_b f(w)=\langle b,\ell(w)\rangle$ for all $b\in H$.
+For any $t\in W$, define the coset sum
+$C_t(w):=\sum_{z\in H} 2^{-n}W_g(w+z)(-1)^{\langle w+z,t\rangle}$. Since
+$W_g(w+z)=2^m(-1)^{f(w+z)}=(-1)^{D_z f(w)}W_g(w)$, we have $C_t(w)=0$ unless
+$D_b f(w)=\langle b,t\rangle$ for all $b\in H$ (i.e.\ $\ell(w)=t\bmod H^\perp$).
+On the other hand, Walsh inversion gives $\sum_{w\in W}C_t(w)=|H|(-1)^{g(t)}\ne0$,
+so $\ell:W\to X$ is surjective. Moreover, for every $u\in L$, since
+$\supp(W_{D_u g})\subseteq H$, substituting $D_z f(w)=\langle z,\ell(w)\rangle$
+into Lemma~\ref{lem:slice-dual}'s convolution
+$(-1)^{\langle u,w\rangle}=2^{-n}\sum_z W_{D_u g}(z)(-1)^{D_z f(w)}$ gives
+$D_u g(\ell(w))=\langle u,w\rangle$ for all $u\in L$ and $w\in W$.
+
+Let $P:=\{r\in W:\ell(w+r)=\ell(w)\ \forall w\in W\}$ be the period subspace of
+$\ell$; Step~2 gives $H\subseteq P$. For any $r\in W$, let
+$N(r):=|\{w\in W:\ell(w+r)=\ell(w)\}|$. Cauchy--Schwarz on fiber sizes of
+$\ell$ yields $|W|^2\le|X|\sum_{r\in W}N(r)$. If $\ell(w+r)=\ell(w)$, then
+$\langle u,r\rangle=D_u g(\ell(w+r))+D_u g(\ell(w))=0$ for all $u\in L$, so
+$N(r)=0$ whenever $r\notin L^\perp=\ker T(a)$. Now suppose
+$r\in\ker T(a)\setminus P$, pick $w$ with $y:=\ell(w+r)+\ell(w)\in X\setminus\{0\}$,
+and choose $v\in S$ with $z:=U(v)y\ne0$ (possible since $X\cap H^\perp=0$).
+Applying~\eqref{eq:slope-sign} to $(w,\ell(w))$ and $(w+r,\ell(w)+y)$ and
+adding gives
+\[
+ D_z f(w)+D_v g(y)+D_v g(0)+\langle v,r\rangle=\langle a,y\rangle+D_a f(w+r)+D_a f(w).
+\]
+Putting $K_r:=\{t\in W:T(r,H,t)=0\}$, shifting $w$ by $t\in K_r$ preserves
+$D_b f(w+r)+D_b f(w)=\langle b,y\rangle$ on $H$ and (since $r\in\ker T(a)$)
+preserves $D_a f(w+r)+D_a f(w)$, so $D_z f(w+t)=D_z f(w)$ for all $t\in K_r$.
+Because $z\in\im U(v)\setminus\{0\}$ and $a\in\supp(W_{D_v g})$, we have
+$a+z\in\supp(W_{D_v g})$, so $v\in\supp(W_{D_{a+z}f})$; writing
+$D_{a+z}f(x)=D_a f(x)+D_z f(x+a)$ yields $w_1\in S$ with
+$u:=v+w_1\in\supp(W_{D_z f})\cap L$ (nonzero since $D_z f$ is balanced).
+By Lemma~\ref{lem:deriv-dual}(a)--(b), $|W_{D_u g}(z)|=|W_{D_z f}(u)|\ne0$
+forces $\rk T(z)=\rk U(u)\ge 2s$. Since $D_z f$ is balanced and constant on
+$w+K_r$,~\eqref{eq:restore} gives $2s\le\rk T(z)<2\codim_W(K_r)$, so
+$\codim_W(K_r)\ge s+1$. On the other hand, if $\ell(w'+r)=\ell(w')$ and
+$\ell(w''+r)=\ell(w'')$, then $D_b f(w'+r)+D_b f(w')=0=D_b f(w''+r)+D_b f(w'')$
+for all $b\in H$ implies $w'+w''\in K_r$, so $N(r)\le|K_r|\le 2^{-(s+1)}|W|$.
+Since $|X|=2^{\dim H}\le 2^{d+s}$, every $r\in\ker T(a)\setminus P$ satisfies
+$2|X|N(r)\le 2^d|W|$. Summing $2|X|N(r)$ over $r\in W$ (with strict inequality
+at $r=0$) gives $2|W|^2<2|X||P||W|+|\ker T(a)|\cdot 2^d|W|=2|X||P||W|+|W|^2$,
+so $|W|<2|X||P|$, i.e.\ $\codim_W(P)\le\dim X$. Surjectivity of $\ell$ forces
+$\codim_W(P)=\dim X=\dim H$.
+
+Choosing a complement $W=Z\oplus P$, $\ell$ restricts to a bijection
+$\pi:Z\to X$ with $D_b f(z+p)=\langle b,\pi(z)\rangle$ ($b\in H$). For the
+inverse law, take $t\in X$, $q\in H^\perp$, and $c\in P^\perp$: whenever
+$C_{t+q}(w)\ne0$, we have $\ell(w)=t$, so $w\in\pi^{-1}(t)+P$ and hence
+$\langle c,w\rangle=\langle c,\pi^{-1}(t)\rangle$; since $c\in P^\perp\subseteq H^\perp$,
+it follows that $C_{t+q+c}(w)=(-1)^{\langle c,\pi^{-1}(t)\rangle}C_{t+q}(w)$ for
+all $w\in W$. Summing over $w$ gives
+$(-1)^{g(t+q+c)}=(-1)^{\langle c,\pi^{-1}(t)\rangle+g(t+q)}$, i.e.\
+$D_c g(t+q)=\langle c,\pi^{-1}(t)\rangle$.
+
+Finally, each scalar component $c\circ\pi$ ($c\in X^*\setminus\{0\}$) lifts via
+$X\oplus H^\perp$ to $b\in H\setminus\{0\}$ with
+$c(\pi(\mathrm{proj}_Z(w)))=D_b f(w)$, so its polar form on $Z$ pulls back to
+$T(b)$ on $W$ and therefore has rank $\rk T(b)\ge d$. Symmetrically for $\pi^{-1}$.
+\end{proof}
+
+\begin{proposition}[Rank descent on a derivative slice]\label{prop:descent}
+Let $\pi:Z\to X$ be a quadratic bijection with quadratic inverse
+$\pi^{-1}:X\to Z$ between spaces of dimension $m_0$ with $0<m_0<2d$ and $d\ge4$,
+such that every nonzero scalar component of $\pi$ and $\pi^{-1}$ has polar rank
+at least $d$. Then there exists a subspace $V\le X$ with $d\le\dim V<m_0$ and a
+quadratic bijection $\psi:V\to V$ with quadratic inverse whose nonzero scalar
+components on both sides all have polar rank at least $4$.
+\end{proposition}
+
+\begin{proof}
+Write $P_\pi(x,y):=\pi(x+y)+\pi(x)+\pi(y)+\pi(0)$ for the symmetric alternating
+polar map of $\pi$, and $P_{\pi^{-1}}$ for that of $\pi^{-1}$. Double counting
+pairs $(x,c)\in Z\times X^*$ with $c(P_\pi(x,\cdot))=0$ (each $c\ne0$ has
+$\le 2^{m_0-d}$ zeros $x$) yields $h\in Z\setminus\{0\}$ with
+$V:=\im P_\pi(h,\cdot)\le X$ of dimension $\ge d$; since $h\in\ker P_\pi(h,\cdot)$,
+$\dim V<m_0$. Put $b:=\pi(h)+\pi(0)\in X$ and $N:=P_\pi(h,\cdot):Z\to V$
+(surjective). For each $t\in X$, define $\psi_t:V\to V$ by
+$\psi_t(z):=z+N(\pi^{-1}(t+z))$. Setting $x:=\pi^{-1}(t+z)$ gives
+$\pi(x+h)=\pi(x)+b+N(x)=(t+b)+\psi_t(z)$, so applying $N\circ\pi^{-1}$ and
+using $N(h)=0$ yields $\psi_{t+b}(\psi_t(z))=z$. Thus $\psi_0$ is a quadratic
+bijection on $V$ with quadratic inverse $\psi_b$. Notice that
+\begin{equation}\label{eq:slice-change}
+ \psi_t(z)+\psi_t(0)=\psi_0(z)+\psi_0(0)+N(P_{\pi^{-1}}(t,z)),
+\end{equation}
+so the polar form of $\psi_t$ is independent of $t$.
+
+\emph{Step 1: No nonzero component of $\psi_t$ is affine.}
+Let $K:=\Span\{N(P_{\pi^{-1}}(z_1,z_2)):z_1,z_2\in V\}\le V$; we must show
+$K=V$. Suppose $Z_0:=V/K\ne0$. Modulo $K$,~\eqref{eq:slice-change} makes
+$z\mapsto\psi_t(z)+\psi_t(0)$ a linear map $A_t\in\End(Z_0)$ satisfying
+$A_t A_{t+b}=I$ and $A_t=A_b+N_0(t+b)$ with $N_0:X\to\End(Z_0)$ linear, where
+$L:=\mathrm{proj}_{Z_0}\circ N:Z\to Z_0$ is surjective,
+$L(\pi^{-1}(y+b))=(A_b+N_0(y))L(\pi^{-1}(y))$, and
+$L(P_{\pi^{-1}}(y,u))=N_0(y)(\bar u)$ for $u\in V$. Expanding
+$(A+N_0(y+b))(A+N_0(y))=I$ (with $A:=A_b$) shows
+$[A,N_0(s)]=N_0(s)^2+N_0(s)N_0(b)$ and $[N_0(s),N_0(t)]=0$ for all $s,t\in X$.
+Hence $\ker N_0(s)$ is invariant under $A$ and all $N_0(t)$. Passing to a
+minimal nontrivial quotient $Z_1$ by successively modding out nontrivial
+kernels of nonzero $N_0(s)$, we obtain a regular commuting subspace
+$D:=\im(N_0)\le\End(Z_1)$: every nonzero $S\in D$ is invertible and satisfies
+$[A,S]=S^2+S\delta$ ($\delta:=N_0(b)\in D$).
+
+Substituting $y=\pi(x)$ into $L(\pi^{-1}(y+b))=(A+N_0(y))L(\pi^{-1}(y))$ and
+using $\pi^{-1}(\pi(x)+b)=x+\pi^{-1}(b)+\pi^{-1}(0)+P_{\pi^{-1}}(b,\pi(x))$
+shows that $x\mapsto N_0(\pi(x))(L(x))$ is quadratic on $Z$. Taking its third
+difference gives the cyclic identity
+\[
+ B(x,y)(L(z))=B(y,z)(L(x))+B(x,z)(L(y)) \qquad (B(x,y):=N_0(P_\pi(x,y))\in D).
+\]
+We claim $N_0=0$ on $Z_1$. Suppose $N_0\ne0$. First we show $|D\setminus\{0\}|=1$:
+if $S,T\in D\setminus\{0\}$ were distinct, we may assume $S\ne\delta$. Note
+that $[A,ST]=ST(S+T)$ for all $S,T\in D$, so $A$ commutes with $S^2$, and
+$[A,ST]=0$ ($S,T\ne0$) implies $S=T$. Since $[A,S]=S(S+\delta)\ne0$, the order
+of $S$ in $\mathrm{GL}(Z_1)$ must be even, say $2r$ (if odd, $S=(S^2)^{r+1}$
+would commute with $A$), so $R:=S^r\ne I$ satisfies $R^2=I$ and commutes with
+$D$. Choose $v\in Z_1$ with $Rv\ne v$ and $x\in Z$ with $L(x)=Rv+v\ne0$
+(fixed by $R$). Since $N_0\ne0$ and $\pi$ has no affine component, some
+$B(a,b)\ne0$, and the cyclic identity forces some $y$ with $B(x,y)\ne0$ and
+$R(L(y))\ne L(y)$ (else $R$ would fix $v$). For any $E,F\in D$,
+$E(L(x))=F(L(y))$ forces $F=0$ because $R$ fixes $E(L(x))$ and moves
+$F(L(y))$ when $F\ne0$. Now for any $T\in D\setminus\{0\}$, solve
+$B(x,y)(L(z))=T(L(x))$ and $B(x,y)(L(t))=T(L(y))$; the cyclic identity at
+$(x,y,z)$ and $(x,y,t)$ yields $B(x,z)=0$, $B(y,z)=T$, $B(y,t)=0$, $B(x,t)=T$,
+and then at $(x,z,t)$ and $(y,z,t)$ yields $B(x,y)B(z,t)=T^2$ on $L(x)$ and
+$L(y)$, hence everywhere on $Z_1$ by the cyclic identity. Since $A$ commutes
+with $T^2$, $B(z,t)=B(x,y)$, so $(B(x,y)+T)^2=0$, forcing $T=B(x,y)$.
+Thus $D$ has a single nonzero element $S_0=N_0(t_0)$. Pick $\varphi\in Z_1^*$
+and $u=L(w)\in Z_1$ with $\varphi(S_0 u)\ne0$, and define $c\in X^*$ by
+$c(y):=\varphi(N_0(y)u)\ne0$. For $x,y\in\ker(\varphi\circ S_0\circ L)$ (a
+hyperplane in $Z$), the cyclic identity gives
+$c(P_\pi(x,y))=\varphi(B(y,w)L(x))+\varphi(B(x,w)L(y))=0$ (since every
+$B(\cdot,w)$ is $0$ or $S_0$), so $\rk(c\circ P_\pi)\le2$ by~\eqref{eq:restore},
+contradicting the component floor $d\ge4$.
+
+Therefore $N_0=0$ on $Z_1$. Picking any $\varphi\in Z_1^*\setminus\{0\}$, the
+nonzero component $c':=\varphi\circ L\in Z^*$ of $\pi^{-1}$ satisfies
+$c'(P_{\pi^{-1}}(y,u))=\varphi(N_0(y)\bar u)=0$ for all $u\in V$, so
+$V\subseteq\ker(c'\circ P_{\pi^{-1}})$, giving
+$\rk(c'\circ P_{\pi^{-1}})\le m_0-\dim V<2d-d=d$, a contradiction. Thus $K=V$.
+
+\emph{Step 2: No nonzero component of $\psi_t$ has polar rank $2$.}
+Identify $V^*$ with $V$ via any symmetric nondegenerate pairing
+$\langle\cdot,\cdot\rangle$ on $V$. For $a\in V$, let $E_a\le V$ be the polar
+image of $\langle a,\psi_0(\cdot)\rangle$ and define the linear map $M_a:X\to V$
+by $\langle M_a(t),z\rangle=\langle a,N(P_{\pi^{-1}}(t,z))\rangle$. By
+\eqref{eq:slice-change}, shifting $t$ shifts $\supp(W_{\langle a,\psi_t\rangle})$
+by $M_a(t)$, and $M_a(V)=E_a$.
+
+Suppose $\dim E_a=2$ for some $a\ne0$. For every $t\in X$, exact Walsh
+duality of $\psi_t$ and $\psi_{t+b}$ gives
+$W_{\langle v,\psi_{t+b}\rangle}(a)=W_{\langle a,\psi_t\rangle}(v)$ (up to
+sign) on the $4$-element coset $S_t(a):=\supp(W_{\langle a,\psi_t\rangle})$
+(which misses $0$ since $\psi_t$ is a bijection). By Step~1 every nonzero
+component of $\psi_{t+b}$ has rank $\ge2$, so every $v\in S_t(a)$ also has
+$\dim E_v=2$. For any subspace $B\le V$, put
+$\operatorname{labels}(B):=\{w\in V:E_w\subseteq B\}$. Every $w\in\operatorname{labels}(B)$
+has polar form $P_{\psi_0}^{(w)}$ factoring as an alternating bilinear form on
+$V/B^\perp$ (dim~$\dim B$); since $w\mapsto P_{\psi_0}^{(w)}$ is injective by
+Step~1, we obtain $\dim\operatorname{labels}(B)\le\binom{\dim B}{2}$ (so
+$\le1$ when $\dim B\le2$, and $\le3$ when $\dim B=3$).
+
+Now fix $u\in E_a\setminus\{0\}$ and put $B(t):=\Span(S_{t+b}(u))$. For any
+$v\in S_t(a)$, put $w:=v+u\in S_t(a)$; then $a\in S_{t+b}(v)\cap S_{t+b}(w)$.
+In the convolution
+$W_{\langle u,\psi_{t+b}\rangle}(z)=2^{-\dim V}\sum_{r}W_{\langle v,\psi_{t+b}\rangle}(r)W_{\langle w,\psi_{t+b}\rangle}(r+z)$,
+the left-hand side vanishes at $z=0$ (as $u\ne0$), whereas the $r=a$ term is
+nonzero; hence there exists $r\ne a$ in $S_{t+b}(v)\cap S_{t+b}(w)$, giving a
+nonzero vector $r+a\in E_v\cap E_w$. Thus $\dim(E_v+E_w)\le 2+2-1=3$. On the
+other hand, every $z\in S_{t+b}(u)$ writes as $r_1+r_2=(r_1+a)+(r_2+a)\in E_v+E_w$,
+so $B(t)\subseteq E_v+E_w$. Since $0\notin S_{t+b}(u)$ and $\dim E_u\ge2$,
+$\dim B(t)=\dim E_u+1\ge3$. Equality forces $\dim E_u=2$, $\dim B(t)=3$, and
+$B(t)=E_v+E_w$, whence $E_v\subseteq B(t)$ for every $v\in S_t(a)$, i.e.\
+$\Span(S_t(a))\subseteq\operatorname{labels}(B(t))$. In particular,
+$E_a\subseteq\operatorname{labels}(B(t)\cap B(0))$ has dimension~$2$, forcing
+$\dim(B(t)\cap B(0))=3$ and therefore $B(t)=B(0)$ for all $t\in X$. Thus
+$S_t(a)=M_a(t)+S_0(a)\subseteq\operatorname{labels}(B(0))$ (dim~$\le3$) for
+all $t\in X$; since $0\notin S_t(a)$, $S_0(a)$ misses $\im M_a$, forcing
+$\dim\im M_a\le2=\dim E_a$, hence $\im M_a=E_a$.
+
+Pick distinct $v,w\in S_0(a)$ and set $j:=v+w\in E_a\setminus\{0\}$. Then
+$v,w,j$ all have rank $2$, $\im M_v=E_v$, $\im M_w=E_w$, $\im M_j=E_j$, and
+$E_v+E_w=E_j+E_w$ has dimension $3$, so $\dim(E_j\cap E_w)=1$ and
+$M_w(\ker(M_v|_V))=E_j\cap E_w$. Hence for every $t\in X$ there exists $x\in V$
+with $M_v(x)=M_v(t)$ and $M_w(x)=M_w(t)$ (first match $M_v(t)\in E_v=M_v(V)$,
+then adjust in $\ker(M_v|_V)$ to match $M_w$). Let $c\in V$ satisfy
+$\langle j,\cdot\rangle=P_{\psi_0}^{(a)}(c,\cdot)$. Comparing the shift of
+$W_{\langle v,\psi_0\rangle}(a)$ to $W_{\langle w,\psi_t\rangle}(a)$ first by
+$t$ (using $M_v(t)=M_v(x)$ and $M_w(t)=M_w(x)$) and then by $v\mapsto v+j=w$
+(via $W_{\langle a,\psi_{t+b}\rangle}(v+j)=(-1)^{\langle a,\psi_{t+b}(c)+\psi_{t+b}(0)\rangle+\langle v,c\rangle}W_{\langle a,\psi_{t+b}\rangle}(v)$)
+cancels all phases and yields
+\[
+ \langle j,\psi_t(0)\rangle=\langle M_a(t),c\rangle+\langle j,\psi_0(x)\rangle.
+\]
+For any $t\in\ker M_j$ and $u\in X$, choosing joint-shift representatives
+$x,y\in V$ gives $P_{\psi_0}^{(j)}(x,y)=\langle M_j(t),y\rangle=0$, so the
+second difference of $t\mapsto\langle j,\psi_t(0)\rangle=\langle j,N(\pi^{-1}(t))\rangle$
+at $(t,u)$ vanishes. Thus $\ker M_j\subseteq\ker((j\circ N)\circ P_{\pi^{-1}})$,
+giving $\rk((j\circ N)\circ P_{\pi^{-1}})\le\dim\im M_j=2$. Since $j\ne0$ and
+$N$ is surjective, $j\circ N\ne0$, contradicting the component floor $d\ge4$ of
+$\pi^{-1}$. Hence every nonzero component of $\psi_0$ and $\psi_b$ has even
+polar rank $\ge4$.
+\end{proof}
+
+\begin{theorem}[Rank-two cutoff and canonical three-spaces]\label{thm:cutoff}
+Let $f,g:W\to\F$ be cubic exact bent duals with $\rad(T)=\rad(U)=0$ and
+$\dim W>0$. Then the minimum positive polar rank is $d=2$. Choosing $a\ne0$
+with $\rk T(a)=2$ (swapping $f,g$ if needed), the subspaces
+\[
+ H:=\Span_{u\in\im T(a)}\im U(u), \qquad D:=\Span_{b\in H}\im T(b)
+\]
+depend only on $(T,U)$, satisfy $\dim H=\dim D=3$ and $H\subseteq D^\perp$,
+and give the permutation block of Proposition~\ref{prop:block} with $P=D^\perp$
+for \emph{every} cubic exact bent dual pair $(f',g')$ sharing third tensors
+$(T,U)$.
+\end{theorem}
+
+\begin{proof}
+We first prove by induction on $m_0$ that no quadratic bijection $\pi:V\to V$
+($\dim V=m_0>0$) with quadratic inverse has all nonzero scalar components of
+polar rank $\ge4$ on both sides. Assume this holds below $m_0$ and suppose
+$\pi:V\to V$ is a counterexample. No $h\ne0$ satisfies $\pi(x+h)=\pi(x)+b$
+identically (else projecting to $(V/\F h)\to(V/\F b)$ would give a
+counterexample in dimension $m_0-1$). Consider the exact cubic bent dual pair
+on $V\times V$ with pairing $\langle(x,u),(y,v)\rangle=x\cdot v+y\cdot u$:
+\[
+ f_\pi(x,u):=u\cdot\pi(x), \qquad g_\pi(y,v):=v\cdot\pi^{-1}(y).
+\]
+Every direction $(h,c)\ne(0,0)$ has polar rank $\ge4$ for $f_\pi$: if $c\ne0$,
+restricting to $V\times\{0\}$ gives the component $c\cdot\pi$ of rank $\ge4$;
+if $c=0$ and $h\ne0$, pick $y$ with $P_{\pi^{-1}}(b,y)\ne0$ ($b=\pi(h)+\pi(0)$),
+and $c'\in V^*$ with $c'(P_{\pi^{-1}}(b,y))\ne0$; on $K:=\ker P_\pi(h,\cdot)$,
+$P_{\pi^{-1}}(b,\pi(x))$ is constant, so $P_\pi^{(c'\circ P_{\pi^{-1}}(b,\cdot))}$
+vanishes on $K$, giving $4\le 2\codim_V(K)=2\rk P_\pi(h,\cdot)$ by~\eqref{eq:restore},
+hence $\rk P_\pi(h,\cdot)\ge2$, and the cross-term of $D_{(h,0)}f_\pi$ has rank
+$\ge2\rk P_\pi(h,\cdot)\ge4$. Symmetrically for $g_\pi$. Thus $(f_\pi,g_\pi)$
+has minimum polar rank $d\ge4$. Proposition~\ref{prop:block} gives a quadratic
+bijection $\pi_1:Z\to X$ with quadratic inverse, component floor $\ge d\ge4$,
+and $0<\dim Z<2d$; since $H\subseteq P$, $2\dim Z=\dim H+\codim P\le 2m_0$,
+so $\dim Z\le m_0$. Proposition~\ref{prop:descent} then yields a counterexample
+in dimension $\dim V_1<\dim Z\le m_0$, contradicting the induction hypothesis.
+
+Returning to $(f,g)$, if $d\ge4$ then Proposition~\ref{prop:block} would
+produce a quadratic bijection with component floor $\ge d\ge4$, impossible.
+Since $d>0$ is even, $d=2$. By Proposition~\ref{prop:block}(c), $2\le 2s<4$
+forces $s=1$ and $2<\dim H\le 3$, so $\dim H=3$. For any $2$-dimensional
+subspace $L_0$ and alternating trilinear form $U$ with $\rk U(u)\ge2$ for all
+$u\ne0$, we have $\dim\Span_{u\in L_0}\im U(u)\ge3$: otherwise all $u\in L_0\setminus\{0\}$
+would share one $2$-dimensional image $H_0$; picking $v\in H_0\setminus\{0\}$
+and $x$ with $\langle v,x\rangle\ne0$, the map $u\mapsto U(u,x,\cdot)$ on $L_0$
+would be injective into $H_0\cap x^\perp$ (dim~$1$), impossible.
+Since $\Span_{u\in\im T(a)}\im U(u)\subseteq H$ (as $U(u)=U(v)+U(u+v)$ for
+$v\in S$) has dimension $\ge3=\dim H$, they coincide. Similarly,
+$D=\Span_{b\in H}\im T(b)$ has dimension $\ge3$ and lies in $P^\perp$ (since
+$D_b f(w+p)=D_b f(w)$ for $b\in H,p\in P$ implies $P\subseteq\ker T(b)$),
+which has dimension $\dim H=3$; hence $D=P^\perp$ and $\dim D=3$. Both $H$ and
+$D$ depend only on $(T,U)$, so for any $(f',g')$ with tensors $(T,U)$, the
+same $H,D$ and any fixed complements $Z$ to $D^\perp$ and $X$ to $H^\perp$
+realize Proposition~\ref{prop:block}.
+\end{proof}
+
+\subtopic{2.4\enspace Radical-free six-variable descent and proof of Theorem A$_2$}
+
+\begin{lemma}[Three-space cap and Fano rigidity]\label{lem:three-cap}
+In the setting of Theorem~\ref{thm:cutoff}, decompose $W=H\oplus Z\oplus C=D\oplus X\oplus C'$
+so that $D^\perp=H\oplus C$, $H^\perp=D\oplus C'$, and $\langle\cdot,\cdot\rangle$
+induces a nondegenerate symmetric pairing $\langle\cdot,\cdot\rangle_C$ on $C$
+(identifying $C'\cong C$) with $\langle H\oplus C,D\rangle=\langle H,D\oplus C'\rangle=\langle Z,X\oplus C'\rangle=\langle C,X\rangle=0$.
+Then for every exact bent dual pair $(f,g)$ with tensors $(T,U)$:
+\begin{enumerate}
+\item[(a)] $f(x,z,w)=\langle x,\pi(z)\rangle+f_z(w)$ and
+$g(y,t,v)=\langle y,\pi^{-1}(t)\rangle+g_t(v)$, where for each $z\in Z$ the
+pair $(f_z,g_{\pi(z)})$ are exact cubic bent duals on $(C,\langle\cdot,\cdot\rangle_C)$
+with common third tensors $T|_C,U|_C$.
+\item[(b)] $\rad(T|_C)=0$ and $\rad(U|_C)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Choosing $Z,X,C,C'$ with $C\subseteq D^\perp\cap X^\perp$ and
+$C'\subseteq H^\perp\cap Z^\perp$ (a standard paired basis for $H\subseteq D^\perp$)
+and writing $f_z(w):=f(0,z,w)$, $g_t(v):=g(0,t,v)$, Proposition~\ref{prop:block}(a)
+gives the displayed formulas. Summing $W_f(y,t,v)$ over $x\in H$ forces
+$\pi(z)=t$ and multiplies by $2^3$, giving
+$W_{f_z}^{(C)}(v)=2^{\dim C/2}(-1)^{g_{\pi(z)}(v)}$ for every $z\in Z$.
+
+(b) Let $R_C:=\rad(T|_C)$ and $S_C:=\rad(U|_C)$. For $u\in R_C$, the slope of
+the affine derivative $D_u f_z$ on $C$ is $(a+A(z))u$ where $a\in\End(C)$ and
+$A:Z\to\End(C)$ is linear ($\langle A(z)u,w\rangle_C=T(z,u,w)$); similarly
+$b+B(t)$ on $S_C$. By exact derivative duality on $C$,
+$(b+B(\pi(z)))(a+A(z))=\mathrm{id}_{R_C}$ and $(a+A(z))(b+B(\pi(z)))=\mathrm{id}_{S_C}$
+for all $z\in Z\cong\F^3$. Translating $z,t$ so $\pi(0)=0$ and conjugating by
+$a,b$ reduces to linear maps $\tilde A:Z\to\End(R_C)$ and
+$\tilde B:X\to\End(R_C)$ satisfying
+\begin{equation}\label{eq:fano-law}
+ \tilde A(z)\tilde B(\pi(z))=\tilde A(z)+\tilde B(\pi(z))
+ =\tilde B(\pi(z))\tilde A(z) \qquad (\forall z\in Z).
+\end{equation}
+Because every nonzero scalar component of $\pi$ has polar rank $2$, we have
+$\pi(x+y)\ne\pi(x)+\pi(y)$ for all distinct $x,y\in Z\setminus\{0\}$:
+otherwise $P_\pi(x,y)=0$; extending $\{x,y\}$ to a basis $\{x,y,z\}$ of
+$Z\cong\F^3$, since $\dim X=3$ there is a nonzero $c\in X^*$ annihilating
+both $P_\pi(x,z)$ and $P_\pi(y,z)$, so the alternating form $c\circ P_\pi$
+vanishes on all basis pairs, contradicting $\rk(c\circ P_\pi)=2$.
+
+Now fix any $x\in Z\setminus\{0\}$ and pick $y\in Z\setminus\{0,x\}$. Let
+$z:=\pi^{-1}(\pi(x)+\pi(y))\ne0,x,y,x+y$, and set $g:=x+y+z$. The seven
+nonzero points of $Z$ split into $\{x,y,z,g\}$ and $\{x+y,x+z,y+z\}$; since
+$\pi(g)+\pi(x+y)\in\{\pi(x),\pi(y),\pi(z)\}$ and cannot equal $\pi(z)$ (else
+$\pi(x+y+z)=\pi(x+y)+\pi(z)$), after swapping $x,y$ if needed we have
+$\pi(g)+\pi(x+y)=\pi(x)$, which forces $\pi(g)+\pi(x+z)=\pi(z)$ and
+$\pi(g)+\pi(y+z)=\pi(y)$ as well. Setting
+$(u,v,w):=(\tilde A(x),\tilde A(y),\tilde A(g))$ and
+$(r,s,t):=(\tilde B(\pi(x)),\tilde B(\pi(y+z)),\tilde B(\pi(z)))$, the seven
+instances of~\eqref{eq:fano-law} become
+\begin{gather*}
+ u\leftrightarrow r,\qquad v\leftrightarrow r+t,\qquad w\leftrightarrow r+s+t,\qquad u+v\leftrightarrow s+t,\\
+ v+w\leftrightarrow r+s,\qquad u+v+w\leftrightarrow t,\qquad u+w\leftrightarrow s,
+\end{gather*}
+where $p\leftrightarrow q$ denotes $pq=p+q=qp$. Work in the ring
+$\mathcal R:=\End(R_C)[\zeta]/(\zeta^3+\zeta+1)$ with Frobenius
+$\rho(p_0+p_1\zeta+p_2\zeta^2):=p_0+p_2\zeta+(p_1+p_2)\zeta^2$ (note $\rho^3=\mathrm{id}$).
+Putting $\alpha:=u+w\zeta+v\zeta^2$ and $\delta:=r+t\zeta+s\zeta^2$, adding
+subsets of the seven equations gives directly
+\[
+ \rho(\alpha)\delta=\alpha,\qquad \rho(\delta)\alpha=\delta,\qquad
+ \alpha\delta+\rho(\alpha)\rho(\delta)+\rho^2(\alpha)\rho^2(\delta)=0.
+\]
+Applying $\rho$ and $\rho^2$ to the first two equations gives
+$(\alpha\delta)\rho^2(\alpha)=\rho^2(\alpha)$,
+$(\rho(\alpha)\rho(\delta))\rho^2(\alpha)=\rho^2(\alpha)$, and
+$(\rho^2(\alpha)\rho^2(\delta))\rho^2(\alpha)=\rho^2(\alpha)$. Right-multiplying
+the third (trace) identity by $\rho^2(\alpha)$ yields
+$3\rho^2(\alpha)=\rho^2(\alpha)=0$ in characteristic~$2$, hence $\alpha=0$,
+so $\tilde A(x)=0$ for all $x\in Z$.
+
+Thus $T(z,u,w)=0$ for all $z\in Z,u\in R_C,w\in C$. Combined with
+$T(H,D^\perp,W)=0$ and $u\in\rad(T|_C)$, we get $T(u,D^\perp,W)=0$, i.e.\
+$\im T(u)\subseteq D$. Finally, the subspace $H':=\{w\in W:\im T(w)\subseteq D\}$
+satisfies $\dim H'\le 3$: pick $v\in D\setminus\{0\}$ and $x\in W$ with
+$\langle v,x\rangle\ne0$, and put $K_D:=D\cap x^\perp$ ($\dim K_D=2$); the map
+$A_x:H'\to K_D$, $w\mapsto T(w,x,\cdot)$ has image in $K_D$, while every
+$w\in\ker A_x$ has $\im T(w)\subseteq K_D$; as proved in Theorem~\ref{thm:cutoff},
+a $2$-dimensional subspace cannot contain $\im T(w)$ for a $2$-dimensional space
+of $w$'s, so $\dim\ker A_x\le 1$, hence $\dim H'\le 2+1=3$. Since $H\subseteq H'$
+and $\dim H=3$, we get $H'=H$. As $H\cap C=0$, $R_C=0$. Symmetrically $S_C=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A$_2$]
+By Lemma~\ref{lem:deriv-dual}(a), $\rad(T_f)=0$ implies $\rad(T_{\dual f})=0$.
+Induct on $2m$: if $2m=0$, $6\mid0$; if $2m>0$, Lemma~\ref{lem:three-cap}
+gives an exact cubic bent dual pair $(f_0,g_{\pi(0)})$ on $C$ of dimension
+$2m-6$ with $\rad(T|_C)=\rad(U|_C)=0$, so $6\mid(2m-6)$ by induction and
+hence $6\mid 2m$.
+\end{proof}
+
+\subtopic{2.5\enspace Nonzero-radical splitting and proof of Theorems A and A$'$}
+
+To assemble an $m$-dimensional $\mathcal M$-subspace globally, we induct on a
+family $\{(f_i,g_{F(i)})\}_{i\in I}$ of exact cubic bent duals on
+$(W,\langle\cdot,\cdot\rangle)$ indexed by a finite-dimensional $\F$-space $I$,
+such that: (i) all $f_i$ share one third tensor $T$ and all $g_j$ share one
+third tensor $U$; (ii) for all $u,v\in W$, the maps $i\mapsto D_uD_v f_i(0)$
+and $j\mapsto D_uD_v g_j(0)$ are affine on $I$; and (iii) either
+$\rad(T)=\rad(U)=0$, or $F:I\to I$ is \emph{triangular}---meaning $F$ belongs
+to the class generated from $\mathrm{id}$ by linear coordinate changes and
+affine bundle extensions $(t,s)\mapsto(F_0(t),R_t(s)+c_t)$ with
+$R_t\in\mathrm{GL}(S)$.
+
+\begin{proposition}[Exact simultaneous invariant Lagrangian]\label{prop:lagrangian}
+Let $Y$ be a finite-dimensional $\F$-vector space, $I$ a finite-dimensional
+$\F$-space with a triangular bijection $F:I\to I$, and let
+$A:I\to\mathrm{Bilin}(Y)$ and $B:I\to\mathrm{Hom}(Y^*,Y)$ be affine families
+such that for every $i\in I$, $A_i$ is alternating ($A_i(v,v)=0$) and
+$B_{F(i)}\circ A_i=\mathrm{id}_Y$. Then there exists a subspace $L\le Y$ with
+$2\dim L=\dim Y$ such that $A_i|_{L\times L}=0$ for every $i\in I$.
+\end{proposition}
+
+\begin{proof}
+Set $J:=A_0$ (nondegenerate alternating on $Y$), $D_i:=J^{-1}A_i\in\End(Y)$,
+and $G_j:=B_j\circ J\in\End(Y)$. Then $D_0=I$, $D_i G_{F(i)}=I$ for all $i\in I$,
+and $J(D_i v,v)=0$ for all $i,v$. Pick a maximal $D$-invariant $J$-isotropic
+subspace $L\le Y$. If $L\subsetneq L^{\perp_J}$ (which is also $D$-invariant
+since each $D_i$ is $J$-self-adjoint), pick a minimal $D$-invariant subspace
+$W_0$ strictly between $L$ and $L^{\perp_J}$. On the simple $D$-module
+$V:=W_0/L$, $J$ descends to an alternating form $K$ with $K(D_i v,v)=0$. It
+suffices to prove the following rigidity claim on any finite-dimensional simple
+$D$-module $V$: if $D,G:I\to\End(V)$ are affine with $D_0=I$, $D_i G_{F(i)}=I$
+for all $i\in I$, $F$ triangular, and $K$ is an alternating form on $V$ with
+$K(D_i v,v)=0$, then $K=0$. (This makes $W_0$ $J$-isotropic, contradicting
+maximality of $L$, hence $L=L^{\perp_J}$ and $2\dim L=\dim Y$.)
+
+We prove the rigidity claim by induction on the triangular construction of $F$.
+
+\emph{Base case ($F=\mathrm{id}$).} Write $D_i=I+X_i$ and $G_i=I+U_i$ with
+$X,U:I\to\End(V)$ linear and $(I+X_s)(I+U_s)=I$. Put $\alpha_s:=X_s+U_s=X_sU_s=U_sX_s$.
+Polarizing $(I+X_{s+r})(I+U_{s+r})=I$ gives $X_s U_r=X_r U_s$ and $U_s X_r=U_r X_s$.
+Consequently $\alpha_s X_r=X_s U_s X_r=X_s U_r X_s=X_r U_s X_s=X_r\alpha_s$, so
+every $\alpha_s$ commutes with all $X_r,U_r,\alpha_r$, and
+$[X_s,X_r]=\alpha_s X_r+\alpha_r X_s$, $X_s^2=X_s\alpha_s+\alpha_s$. Also every
+$X_s$ and $\alpha_s$ is $K$-self-adjoint.
+
+We first note a general fact: on any minimal nonzero submodule $N$ for a
+commuting family $\{G_\gamma\}\subseteq\End(V)$ whose squares $G_\gamma^2$ are
+$K$-self-adjoint, $K|_{N\times N}=0$. Indeed, since $N$ is minimal, squaring
+is injective on the finite commuting algebra restricted to $N$ (if $P^2|_N=0$,
+$\ker P\cap N\ne0$ is invariant, so $P|_N=0$); hence for each $\gamma$,
+iterated fourth powers collide on $N$, and canceling squarings shows
+$G_\gamma|_N=((G_\gamma^2)^m)^2|_N$ for some $m$. For any $v\in N\setminus\{0\}$,
+the span $H_v$ of $\{P^2 v:P\text{ stabilizes }N,\text{ commutes with all }G_\gamma,\text{ and is }K\text{-self-adjoint}\}$
+is nonzero (take $P=I$), $G_\gamma$-invariant (multiply $P$ by $(G_\gamma^2)^m$),
+and $K$-orthogonal to $v$ (as $K(v,P^2 v)=K(Pv,Pv)=0$). Minimality gives
+$H_v=N$, hence $K(v,N)=0$.
+
+Returning to $\{X_s\}$: if all $\alpha_s=0$, then the $X_s$ commute and are
+$K$-self-adjoint on the simple module $V$, so $K=0$ by the fact above.
+Otherwise pick $e$ with $\alpha_e\ne0$ (hence $\alpha_e$ is invertible on $V$ by
+simplicity). Set $\delta_s:=\alpha_e X_s+\alpha_s X_e$. Direct calculation from
+$[X_s,X_r]=\alpha_s X_r+\alpha_r X_s$ shows that $\{\alpha_s,\delta_s\}$ all
+commute with one another, are $K$-self-adjoint, and satisfy
+$[X_r,\delta_s]=\alpha_r\delta_s$, whence $[X_r,\delta_s^2]=0$ for all $r,s$.
+Let $N\le V$ be a minimal nonzero submodule for $\{\alpha_s,\delta_s\}$. Then
+$N+X_e N$ is invariant under all $X_s$: we have
+$\alpha_e X_s(N)\subseteq\delta_s(N)+\alpha_s X_e(N)\subseteq N+X_e N$,
+and $X_s X_e=X_e X_s+\delta_s$ gives
+$\alpha_e X_s(X_e N)\subseteq X_e(\alpha_e X_s N)+\alpha_e\delta_s(N)\subseteq N+X_e N$
+(using $X_e^2=X_e\alpha_e+\alpha_e$ to keep $X_e(N+X_e N)\subseteq N+X_e N$);
+since $\alpha_e$ is invertible on $V$ and maps $N+X_e N$ into itself,
+$X_s(N+X_e N)\subseteq N+X_e N$. Simplicity therefore gives $V=N+X_e N$.
+Applying the commuting-squares fact to $N$ both for $K$ and for the alternating
+form $K'(v,w):=K(X_e v,w)$ (each generator's square commutes with $X_e$, so it
+is $K'$-self-adjoint) shows $K(N,N)=0$ and $K(N,X_e N)=0$, hence $K(N,V)=0$.
+Thus $\ker K\ne0$ is $X$-invariant, forcing $K=0$.
+
+\emph{Bundle step ($F(t,s)=(F_0(t),R_t(s)+c_t)$ on $T\times S$).}
+Assume $K\ne0$ for contradiction. Write $D(t,s)=a(t)+x(s)$ and
+$G(F(t,s))=b(t)+u(L_t s)$ (after rebasing at $(0,0)$ so $a(0)=b(0)=I$ and
+$L_t:=R_0^{-1}R_t\in\mathrm{GL}(S)$, $L_0=I$). Then $(a(t)+x(s))(b(t)+u(L_t s))=I$
+and $a(t)b(t)=I$ for all $t,s$. Polarizing in $s$ gives
+$x(s)u(L_t r)=x(r)u(L_t s)$ for all $t,s,r$. Setting $\alpha_s:=x(s)+u(s)=x(s)u(s)$,
+for each $t$ and $s$ we compute $\alpha(L_t s)^2=\alpha(s)\alpha(L_t^2 s)=\alpha(L_t s)\alpha(s)$,
+whence $\Delta_{t,s}:=\alpha(s)+\alpha(L_t s)$ satisfies $\Delta_{t,s}^3=0$.
+Since the $\alpha$'s commute, the joint kernel $V_1:=\bigcap_{t,s}\ker\Delta_{t,s}$
+is nonzero; on $V_1$, the operators $x(s+L_t s)$ commute and square to $0$, so
+their joint kernel $K_{\mathrm{tw}}:=\bigcap_{t,s}\ker x(s+L_t s)$ is nonzero.
+Moreover, $K_{\mathrm{tw}}$ is invariant under all $x(r)$ and all $a(t)$ (since
+$x(d)v=0\implies u(d)v=0$, and $b(t)K_{\mathrm{tw}}\subseteq K_{\mathrm{tw}}$
+from $x(d)b(t)=a(t)u(L_t d)+x(d)u(L_t d)$). By simplicity, $K_{\mathrm{tw}}=V$,
+so $x(s+L_t s)=0$ and hence $u(L_t s)=u(s)$ for all $t,s$.
+
+Thus $(a(t)+x(s))(b(t)+u(s))=I$ for all $(t,s)$. If $\bigcap_s\ker x(s)=0$,
+then $v\mapsto(x(s)v)_{s\in S}$ has a linear left inverse $\Lambda$, and
+$x(s)b(t)=a(t)u(s)+x(s)u(s)$ recovers $b(t)=\Lambda((a(t)u(s)+x(s)u(s))_s)$ as
+an \emph{affine} function of $t$, reducing immediately to the unpermuted base
+case and giving $K=0$. Otherwise $\bigcap_s\ker x(s)\ne0$ is invariant under
+all $a(t)+x(s)$, so by simplicity $x\equiv0$ and $u\equiv0$; then $D(t,s)=a(t)$
+and $G(F_0(t),0)=b(t)$ depend only on $t$, and the induction hypothesis on
+$F_0$ yields $K=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems A and A$'$]
+We prove by strong induction on $\dim W$ that every admissible family
+$\{(f_i,g_{F(i)})\}_{i\in I}$ (satisfying (i)--(iii) above) admits a subspace
+$U\le W$ with $2\dim U=\dim W$ such that $D_u D_v f_i\equiv0$ for all
+$u,v\in U$ and all $i\in I$. For $\dim W=0$ take $U=0$. Suppose $\dim W>0$.
+
+\emph{Case 1: $\rad(T)=\rad(U)=0$.}
+By Theorem~\ref{thm:cutoff} and Lemma~\ref{lem:three-cap}, there are fixed
+$3$-dimensional subspaces $H,D\le W$ with $H\subseteq D^\perp$ and paired
+decompositions $W=H\oplus Z\oplus C=D\oplus X\oplus C'$ ($\dim C=\dim W-6$)
+such that for every $i\in I$, $f_i(x,z,w)=\langle x,\pi_i(z)\rangle+f_{i,z}(w)$
+and $g_{F(i)}(y,t,v)=\langle y,\pi_i^{-1}(t)\rangle+g_{F(i),t}(v)$, where
+$\{(f_{i,z},g_{F(i),\pi_i(z)})\}_{(i,z)\in I\times Z}$ is a family of exact
+cubic bent duals on $(C,\langle\cdot,\cdot\rangle_C)$ with common third
+tensors $T|_C,U|_C$ satisfying $\rad(T|_C)=\rad(U|_C)=0$ and affine quadratic
+variation in $(i,z)$ (since $D_u D_v f_{i,z}(0)=D_u D_v f_i(0)+T(u,v,z)$).
+By induction there is a half-dimensional $U_C\le C$ on which $D_u D_v f_{i,z}\equiv0$
+for all $i,z$; then $U:=H\oplus U_C$ satisfies $2\dim U=\dim W$ and
+$D_u D_v f_i\equiv0$ on $U$ for all $i\in I$.
+
+\emph{Case 2: $R:=\rad(T)\ne0$ or $S:=\rad(U)\ne0$ (so $F$ is triangular).}
+For each $i\in I$, the affine derivatives on $R$ and $S$ define linear maps
+$A_i:R\to S$ and $B_j:S\to R$ (affine in $i,j$) via
+$D_x f_i(t)=D_x f_i(0)+\langle A_i x,t\rangle$ ($x\in R$) and
+$D_y g_j(t)=D_y g_j(0)+\langle B_j y,t\rangle$ ($y\in S$). Exact derivative
+duality gives $B_{F(i)}A_i=\mathrm{id}_R$, $A_i B_{F(i)}=\mathrm{id}_S$, and
+$\langle A_i x,x\rangle=0$. Choose a complement $R=(R\cap S^\perp)\oplus Y$;
+then $\omega_i(y_1,y_2):=\langle A_i y_1,y_2\rangle$ is an affine family of
+nondegenerate alternating forms on $Y$ whose inverses compress affinely from
+$B_{F(i)}$ (using a fixed lift of $Y^*$ into $S$ obtained from $\omega_0$).
+By Proposition~\ref{prop:lagrangian}, there is a subspace $L\le Y$ with
+$2\dim L=\dim Y$ and $\omega_i|_{L\times L}=0$ for all $i\in I$. Putting
+$H:=(R\cap S^\perp)\oplus L\subseteq R$ and $D:=S\cap H^\perp$, we have
+$A_i(H)=D$, $B_{F(i)}(D)=H$, $H\subseteq D^\perp$, and $p:=\dim H=\dim D>0$
+(if $H=0$, then $D=0$, forcing $S=0$ and $R=0$). Choose paired complements
+$W=H\oplus Z\oplus C=D\oplus X\oplus C'$ ($\dim C=\dim W-2p<\dim W$) as in
+Lemma~\ref{lem:three-cap}. For each $i\in I$, $A_i$ induces a linear
+isomorphism $R_i:Z\to X$ and offset $c_i\in X$ (from $D_x f_i(0)$) such that
+\[
+ f_i(x,z,w)=\langle x,R_i z+c_i\rangle+f_{i,z}(w),
+ \qquad
+ g_{F(i)}(y,t,v)=\langle y,R_i^{-1}(t+c_i)\rangle+g_{F(i),t}(v).
+\]
+Summing over $x\in H$ shows $(f_{i,z},g_{F(i),R_i z+c_i})$ are exact cubic bent
+duals on $(C,\langle\cdot,\cdot\rangle_C)$ with relabeling
+$F'(i,z)=(F(i),R_i z+c_i)$, which is again triangular. By induction we obtain
+$U_C\le C$ with $2\dim U_C=\dim C$, and $U:=H\oplus U_C$ works for all $f_i$.
+
+Applying this to the singleton family $I=\{0\}$, $F=\mathrm{id}$,
+$W=V_{2m}$ yields an $m$-dimensional subspace $U\le V_{2m}$ with
+$D_v D_u f\equiv0$ for all $u,v\in U$, proving Theorem~A$'$. Choosing a linear
+isomorphism $L:V_m\times V_m\to V_{2m}$ with $L(V_m\times\{0\})=U$, we have
+$f(L(x,z))=x\cdot\pi(z)+h(z)$ for some $\pi:V_m\to V_m$ and $h:V_m\to\F$.
+If some $u\in V_m$ were omitted by $\pi$, summing over $x$ would give
+$W_{f\circ L}(u,0)=0$, contradicting bentness; hence $\pi$ is a permutation,
+proving Theorem~A (which is Dillon's $\MM$ criterion~\cite[p.~102]{Dillon1974}).
+\end{proof}
+
+\subtopic{2.6\enspace Remark on Theorem B (Unit isolation)}
+To establish Theorem~B from $1-|\Phi(f,g)|^2\le 2^{-30}$, the Lean
+formalization carries the same induction on families $(f_i,g_i)$ with
+correlations $r_i$, maintaining the invariant
+$\avg_i\max\{\tau,|r_i|\}\ge |r|$ with $\tau=1-2^{-12}$. This leaves at most a
+$2^{-18}$ fraction of inactive labels, while the remaining active labels retain
+the dense-majority analogues of Propositions~\ref{prop:min-periods}
+and~\ref{prop:lagrangian} (replacing Lemma~\ref{lem:pos-excl}'s exact
+half-width induction by a quantitative width-capacity bound). On return,
+second differences on $U$ are affine in $i$ and vanish on active labels, hence
+everywhere; summing over $x$ writes $\Phi(f,g)$ as the bias of a degree-$6$
+Boolean function, whose minimum nonzero weight $2^{-6}$ forces $|\Phi(f,g)|=1$.
 
 \newpage
-\parttitle{3}{Consequences \& Open Questions}
+\parttitle{3}{Consequences, Examples \& Open Questions}
+\vspace{-4pt}
 \tagline{1}\textbf{Obstruction outside $\MM$.}
 Every cubic bent $f\notin\MM$ satisfies
-$\deg\dual f\ge4$ by A. This includes the
-\href{https://doi.org/10.1007/s10623-019-00712-y}{\textcolor{sea}{Polujan--Pott constructions}}
-outside $\MM$.
+$\deg\dual f\ge4$ by Theorem~A. This includes the
+\href{https://doi.org/10.1007/s10623-019-00712-y}{\textcolor{sea}{Polujan--Pott constructions}}~\cite{PolujanPott2020}
+outside $\MM$. Direct Walsh evaluation of the two $10$-variable functions
+$h_3^{10},h_4^{10}\notin\MM$ from Appendix~A of~\cite{PolujanPott2020} gives
+$\deg\dual{h_3^{10}}=\deg\dual{h_4^{10}}=4$ ($95$ and $126$ quartic monomials;
+reproduced by \cmd{audit/small\_dimensions.py}).
 
 \tagline{2}\textbf{Self-duality and anti-self-duality.}
 If $\dual f=f$ or $\dual f=f+1$ for cubic bent $f$, the dual is cubic.
@@ -218,9 +1277,11 @@ For $f(x)=x_1x_2x_3$ the Walsh magnitudes are $6$ at zero and $2$ elsewhere.
 Take $g(y)=1$ exactly when $W_f(y)<0$.
 Then $g$ is cubic and $\Phi=(6+7\cdot2)/(8\sqrt8)=5/\sqrt{32}$.
 
-For each ordered cubic pair we compared the squared integer numerator of
-$\Phi$ with $N^3$. For $n=4$ the cubic truth tables are exactly those of even
-weight, since their parity is the coefficient of the full monomial.
+The standalone Python script \cmd{audit/small\_dimensions.py} computes the table
+below independently of Lean, comparing the squared integer numerator of $\Phi$
+with $N^3$ for every ordered cubic pair. For $n=4$ the cubic truth tables are
+exactly those of even weight, since their parity is the coefficient of the full
+monomial.
 \begin{center}
 \small
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
@@ -245,26 +1306,19 @@ derivative degree two and Walsh values $+8$ and $-8$ with multiplicities
 \tagline{Sharpness of A$_2$}
 Direct sums of this pair realize every positive multiple of six. Walsh transforms
 multiply, and every nonzero direction gives a derivative of degree two on
-at least one block. Without the cubic-dual hypothesis, Canteaut and Charpin
+at least one block. Without the cubic-dual hypothesis, Canteaut and Charpin~\cite{CanteautCharpin2003}
 proved that cubic bent functions with no affine derivatives exist for every
 even $n\ge6$ except $8$.
 
-\medskip
-{\footnotesize\color{muted}
-A. Canteaut and P. Charpin,
-\href{https://doi.org/10.1109/TIT.2003.814476}{\emph{Decomposing bent functions}},
-IEEE Trans. Inform. Theory \textbf{49}(8) (2003), Thm.~4.\par
-A. Polujan and A. Pott, \href{https://doi.org/10.1007/s10623-019-00712-y}{\emph{Cubic bent functions outside the completed
-Maiorana--McFarland class}} (2020).\par}
-
 \newpage
 \parttitle{4}{Lean 4 Verification Map}
+\vspace{-4pt}
 The library entry point is \cmd{import CubicBentDuals}. The table omits the
 \cmd{CubicBentDuals} namespace prefix. The last column gives the lines in
 \cmd{Verify.lean} that print each type and its proof dependencies.
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.11}
+\renewcommand{\arraystretch}{1.04}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
 \toprule
 Result & Declaration & Verification\\
@@ -273,17 +1327,17 @@ Result & Declaration & Verification\\
 A & \texttt{cubic\_bent\_cubic\_dual\_mem\_Msharp} & 31--32\\
 A$'$ & \texttt{cubic\_bent\_cubic\_dual\_exists\_Msubspace} & 34--35\\
 A$_2$ & \texttt{radical\_free\_cubic\_bent\_cubic\_dual\_six\_dvd} & 37--38\\
-\addlinespace[3pt]
+\addlinespace[2pt]
 \multicolumn{3}{@{}l}{\tagline{UnitIsolation.lean}}\\
 B & \texttt{unit\_isolation} & 40--41\\
 Signed check & \texttt{signed\_check\_gap} & 43--44\\
 Parity & \texttt{support\_parity} & 46--47\\
 Affine flat & \texttt{exact\_concentration} & 49--50\\
-\addlinespace[3pt]
+\addlinespace[2pt]
 \multicolumn{3}{@{}l}{\tagline{Consequences.lean}}\\
 B on functions & \texttt{unit\_isolation\_functions} & 52--53\\
 Duals and $\MM$ & \texttt{unit\_isolation\_classification} & 55--56\\
-\addlinespace[3pt]
+\addlinespace[2pt]
 \multicolumn{3}{@{}l}{\tagline{Verify.lean}\textnormal{at the repository root}}\\
 Six variables & \texttt{Six.witness}, \texttt{Six.exact\_degrees} & 164--167\\
 \bottomrule
@@ -293,33 +1347,47 @@ Six variables & \texttt{Six.witness}, \texttt{Six.exact\_degrees} & 164--167\\
 \topic{Independent statement checks}
 \cmd{audit/Statements.lean} defines the dot product by a sum in $\F$,
 the Walsh transform by a signed integer sum and $\Phi$ with denominator
-$N\sqrt N$. It proves agreement with the library. It also proves that
-vanishing fourth differences, \cmd{Degree 3} and representation by lists of
-monomials of arity at most three are equivalent. The empty product is one.
-
-The file derives all seven principal statements in this language using the
-library proofs. In particular, \cmd{A\_cosets} produces an injective linear
-map $\iota:V_m\to V_{2m}$ independent of the base point $x$ and proves
-\[
- \forall x\in V_{2m}\ \exists s\in V_m,\ r\in\F\ \forall u\in V_m,\qquad
- f(x+\iota(u))=u\cdot s+r .
-\]
-In \cmd{A\_div} the excluded derivatives
-are exactly those of the form $x\cdot s+r$. The check of B uses arbitrary
+$N\sqrt N$. It proves agreement with the library and equivalence of vanishing
+fourth differences, \cmd{Degree 3} and monomial lists of arity at most three
+(empty product one). It derives all seven principal statements in this language;
+in particular, \cmd{A\_cosets} gives a base-point-independent injective linear
+$\iota:V_m\to V_{2m}$ with
+$\forall x\ \exists s,r\ \forall u,\ f(x+\iota(u))=u\cdot s+r$,
+\cmd{A\_div} excludes derivatives $x\cdot s+r$, and \cmd{B} uses arbitrary
 functions, the absolute value and the inclusive threshold.
 
 \topic{Reproduction and scope}
-With Elan installed, run the following commands from the root of a fresh
-checkout. The first retrieves the precompiled Mathlib files.
-\begin{quote}
+With Elan and Python~3 installed, run from the root of a fresh checkout (the
+first retrieves precompiled Mathlib files; the last reproduces the table on
+page~16, the witnesses, and the Polujan--Pott dual-degree checks):
+\begin{quote}\vspace{-3pt}
 \ttfamily\small
 lake exe cache get\\
 lake build\\
 lake env lean Verify.lean\\
-lake env lean audit/Statements.lean
-\end{quote}
+lake env lean audit/Statements.lean\\
+python3 audit/small\_dimensions.py
+\vspace{-3pt}\end{quote}
 A separate Lean kernel replay checked all 2,017 library theorems. The seven statements
 and their reformulations depend only on \cmd{propext}, \cmd{Classical.choice}
-and \cmd{Quot.sound}. The small-dimension counts on page 3 were computed
-independently of Lean.
+and \cmd{Quot.sound}.
+
+\topic{References}
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}\footnotesize\color{muted}\setlength{\itemsep}{2pt}
+\bibitem{CanteautCharpin2003}
+A.~Canteaut and P.~Charpin,
+\href{https://doi.org/10.1109/TIT.2003.814476}{\emph{Decomposing bent functions}},
+IEEE Trans.\ Inform.\ Theory \textbf{49}(8) (2003), 2004--2019, Thm.~4.
+
+\bibitem{Dillon1974}
+J.~F.~Dillon,
+\href{https://doi.org/10.13016/M2MS3K194}{\emph{Elementary Hadamard Difference Sets}},
+Ph.D.\ thesis, University of Maryland (1974), p.~102.
+
+\bibitem{PolujanPott2020}
+A.~Polujan and A.~Pott,
+\href{https://doi.org/10.1007/s10623-019-00712-y}{\emph{Cubic bent functions outside the completed Maiorana--McFarland class}},
+Des.\ Codes Cryptogr.\ \textbf{88}(9) (2020), 1701--1722.
+\end{thebibliography}
 \end{document}

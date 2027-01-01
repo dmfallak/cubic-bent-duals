@@ -2,8 +2,9 @@
 
 This Lean 4 library proves the classification, its M-subspace formulation, a divisibility theorem, and a dimension-independent isolation bound for the normalized Walsh correlation. Throughout, *cubic* means algebraic degree at most three.
 
-* **Preprint note (4 pages):** [audit/CubicBentDuals.pdf](audit/CubicBentDuals.pdf) ([LaTeX source](audit/CubicBentDuals.tex))
+* **Preprint note (with self-contained proof of A, A′, A₂):** [audit/CubicBentDuals.pdf](audit/CubicBentDuals.pdf) ([LaTeX source](audit/CubicBentDuals.tex))
 * **Statement and axiom audits:** [Verify.lean](Verify.lean) and independent reformulation [audit/Statements.lean](audit/Statements.lean)
+* **Independent small-dimension and example checks:** [audit/small_dimensions.py](audit/small_dimensions.py)
 
 ## Statements
 
@@ -23,7 +24,7 @@ $$
 
 for a linear isomorphism $L:V_m\times V_m\to V_{2m}$, a permutation $\pi$ of $V_m$, and an arbitrary Boolean function $h$ on $V_m$.
 
-**Theorem A′ (Dillon form).** Under the same hypotheses there exists an $m$-dimensional subspace $U$ such that $f$ is affine on every coset of $U$. Lean gives $U=L(V_m\times\lbrace 0\rbrace)$ and proves $D_vD_u f(x)=0$ for all $u,v\in U$ and all $x\in V_{2m}$.
+**Theorem A′ (Dillon form).** Under the same hypotheses there exists an $m$-dimensional subspace $U$ such that $f$ is affine on every coset of $U$. By Dillon's $\mathcal{M}^\sharp$ criterion (*Elementary Hadamard Difference Sets*, Ph.D. thesis, Univ. of Maryland, 1974, p. 102), this is equivalent to Theorem A. Lean gives $U=L(V_m\times\lbrace 0\rbrace)$ and proves $D_vD_u f(x)=0$ for all $u,v\in U$ and all $x\in V_{2m}$.
 
 **Theorem A₂.** If, in addition, $D_a f$ is nonaffine for every $a\ne0$, then $6\mid 2m$. The hypothesis concerns $f$ alone.
 
@@ -35,17 +36,18 @@ $$
 
 Consequently $n=2m$ and both functions belong to $\mathcal{M}^\sharp$. For a single $b\in\mathbb F_2$, the dual of $f$ is $g\oplus b$ and the dual of $g$ is $f\oplus b$. The proof of these consequences is in [Consequences.lean](CubicBentDuals/Consequences.lean).
 
-This repository mechanizes A, A′, A₂, and B (matching the four-page preprint note [audit/CubicBentDuals.pdf](audit/CubicBentDuals.pdf)). Further structural extensions such as EA-equivalence to direct sums of six-variable Rothaus class-4 blocks and deterministic sign recovery lie outside this formalization.
+This repository mechanizes A, A′, A₂, and B (matching the preprint [audit/CubicBentDuals.pdf](audit/CubicBentDuals.pdf), which also includes a self-contained algebraic proof of A, A′, and A₂ in the exact case $\Phi=1$). Further structural extensions such as EA-equivalence to direct sums of six-variable Rothaus class-4 blocks and deterministic sign recovery lie outside this formalization.
 
 ## Build and audit
 
-Lean and Mathlib are pinned to **v4.35.0**. With Elan installed, run the following commands from the repository root. The first command obtains the precompiled Mathlib files for a fresh checkout.
+Lean and Mathlib are pinned to **v4.35.0**. With Elan and Python 3 installed, run the following commands from the repository root. The first command obtains the precompiled Mathlib files for a fresh checkout, and the last runs the standalone zero-dependency verification of the small-dimension table ($n \le 4$), the 3- and 6-variable witnesses, and the dual degrees of Polujan and Pott's 10-variable functions $h_3^{10}, h_4^{10} \notin \mathcal{M}^\sharp$ (both of dual degree 4).
 
 ~~~sh
 lake exe cache get
 lake build
 lake env lean Verify.lean
 lake env lean audit/Statements.lean
+python3 audit/small_dimensions.py
 ~~~
 
 [Verify.lean](Verify.lean) prints the library definitions and degree equations, checks the theorem types, and lists each proof's dependencies. [audit/Statements.lean](audit/Statements.lean) re-states all seven principal results from scratch using vanishing fourth differences and sums over $\mathbb F_2$, proves equivalence with the library definitions, and verifies their axiom dependencies independently. In both files, the dependency list contains only `propext`, `Classical.choice`, and `Quot.sound`. Import `CubicBentDuals` to use the library. All declarations below are in that namespace.
